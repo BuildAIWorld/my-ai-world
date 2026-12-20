@@ -132,7 +132,7 @@ AI 生成设计所消耗的推理 Token 用于核算成本。玩家用国家货�
 
 通过 [API 健康检查](http://127.0.0.1:3001/api/health)确认后端可用，通过 [Vara 状态](http://127.0.0.1:3001/api/networks/vara)查看当前连接的链。公共测试网和主网目前仅支持网络检查和地图导航。RPC 设置和本地合约测试步骤见[网络配置指南](docs/development/vara.md)和[环境变量示例](.env.example)。
 
-[React 与 Babylon.js 客户端](frontend)连接 [Fastify API](backend) 和 [Vara SDK 与合约](blockchain/vara)。[协议类型](packages/protocol)和[游戏规则](packages/game-core)分别放在独立的共享包中。[世界节点](world-node)负责玩家端存储。更多细节见[架构指南](docs/development/architecture.md)和[设计文档](docs/requirements/README.md)（中文）。
+[React 与 Babylon.js 客户端](frontend)连接 [Fastify API](backend) 和 [Vara SDK 与合约](blockchain/vara)。[协议类型](packages/protocol)和[游戏规则](packages/game-core)分别放在独立的共享包中。[世界节点](world-node)负责玩家端存储。开发前先查[文档总导航](docs/README.md)。更多细节见[架构指南](docs/development/architecture.md)和[设计文档](docs/requirements/README.md)（中文）。
 
 ## 致谢
 

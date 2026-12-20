@@ -132,7 +132,7 @@ On Vara, the native token will pay for passports, exploration, and network fees.
 
 Use [API health](http://127.0.0.1:3001/api/health) to check the backend and [Vara status](http://127.0.0.1:3001/api/networks/vara) to inspect the connected chain. Public testnet and mainnet support network checks and navigation only. See the [network setup guide](docs/development/vara.md) and [environment example](.env.example) for RPC settings and local contract tests.
 
-The [React and Babylon.js client](frontend) connects to the [Fastify API](backend) and [Vara SDK and contracts](blockchain/vara). Shared [protocol types](packages/protocol) and [game rules](packages/game-core) live in separate packages. The [world node](world-node) handles player-side storage. The [architecture guide](docs/development/architecture.md) and [design documents](docs/requirements/README.md) are in Chinese.
+The [React and Babylon.js client](frontend) connects to the [Fastify API](backend) and [Vara SDK and contracts](blockchain/vara). Shared [protocol types](packages/protocol) and [game rules](packages/game-core) live in separate packages. The [world node](world-node) handles player-side storage. Start with the [documentation index](docs/README.md). The [architecture guide](docs/development/architecture.md) and [design documents](docs/requirements/README.md) are in Chinese.
 
 ## Acknowledgments
 
