@@ -6,6 +6,8 @@ import { resolve, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import pins from '../game.json' with { type: 'json' }
 
+// npm includes file modes in tar headers. Keep the locked archives owner-only.
+process.umask(0o077)
 const root = fileURLToPath(new URL('../../', import.meta.url))
 if (!process.argv[2]) throw Error('Supply a fresh output path outside the repositories')
 const out = resolve(process.argv[2])
