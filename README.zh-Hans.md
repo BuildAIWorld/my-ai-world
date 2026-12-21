@@ -110,10 +110,9 @@ npm run vara:fund -- YOUR_PUBLIC_ADDRESS
 | [assets](assets/README.md) | 开发团队维护的系统素材与玩家组织投稿预留区。个人作品不入库 |
 | [packages](packages/README.md) | [离线游戏算法](packages/game-core/README.md)与[共享协议](packages/protocol/README.md) |
 | [blockchain](blockchain/README.md) | 链适配、交易、权威校验、记录与结算 |
-| [frontend](frontend/README.md) | 交互、渲染和客户端流程 |
+| [web](web/README.md) | 交互、渲染和客户端流程 |
 | [council](council/README.md) | 世界议事厅，公众签名建议与项目按岗治理。两厅公开，尚未开发 |
-| [backend](backend/README.md) | API、会话和服务集成 |
-| [world-node](world-node/README.md) | 本地原件和授权缓存 |
+| [world-node](world-node/README.md) | 链下 API、会话、私人原件和授权缓存 |
 | [experiments](experiments/README.md) · `npm run experiments:world` | 独立运行、测试和构建的模拟实验与原型 |
 | [scripts](scripts/README.md) · [CI](.github/README.md) | 工程工具和自动化检查 |
 | [docs](docs/README.md) | 需求、技术设计、实现进度和历史实验 |
@@ -129,7 +128,7 @@ npm run vara:fund -- YOUR_PUBLIC_ADDRESS
 
 通过 [API 健康检查](http://127.0.0.1:3001/api/health)确认后端可用，通过 [Vara 状态](http://127.0.0.1:3001/api/networks/vara)查看当前连接的链。公共测试网和主网目前仅支持网络检查和地图导航。RPC 设置和本地合约测试步骤见[网络配置指南](docs/development/blockchain/vara/vara.md)和[环境变量示例](.env.example)。
 
-[React 与 Babylon.js 客户端](frontend)连接 [Fastify API](backend) 和 [Vara SDK 与合约](blockchain/vara)。[协议类型](packages/protocol)和[游戏规则](packages/game-core)分别放在独立的共享包中。[世界节点](world-node)负责玩家端存储。开发前先查[文档总导航](docs/README.md)。更多细节见[架构指南](docs/architecture/overview.md)和[设计文档](docs/requirements/README.md)（中文）。
+[React 与 Babylon.js 客户端](web)连接 [Fastify API](world-node/src/api) 和 [Vara SDK 与合约](blockchain/vara)。[协议类型](packages/protocol)和[游戏规则](packages/game-core)分别放在独立的共享包中。[世界节点](world-node)负责玩家端存储。开发前先查[文档总导航](docs/README.md)。更多细节见[架构指南](docs/architecture/overview.md)和[设计文档](docs/requirements/README.md)（中文）。
 
 ## 致谢
 

@@ -117,7 +117,7 @@ npm run vara:fund -- YOUR_PUBLIC_ADDRESS
 
 [Council](council/README.md) はプロジェクトの状況を公開し、運営権限を管理する独立した静的サイトとして計画中です。現在はドキュメントのみです。
 
-[React と Babylon.js のクライアント](frontend)は [Fastify API](backend) と [Vara SDK およびコントラクト](blockchain/vara)に接続します。[プロトコルの型定義](packages/protocol)と[ゲームのルール](packages/game-core)は別々の共有パッケージにまとめています。[ワールドノード](world-node)はプレイヤー側のデータ保存を担当します。[アーキテクチャガイド](docs/architecture/overview.md)と[設計資料](docs/requirements/README.md)は中国語です。
+[React と Babylon.js のクライアント](web)は [Fastify API](world-node/src/api) と [Vara SDK およびコントラクト](blockchain/vara)に接続します。[プロトコルの型定義](packages/protocol)と[ゲームのルール](packages/game-core)は別々の共有パッケージにまとめています。[ワールドノード](world-node)はプレイヤー側のデータ保存を担当します。[アーキテクチャガイド](docs/architecture/overview.md)と[設計資料](docs/requirements/README.md)は中国語です。
 
 ## 謝辞
 

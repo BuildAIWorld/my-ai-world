@@ -110,10 +110,9 @@ Read [AGENTS.md](AGENTS.md) and the README covering the target module before edi
 | [assets](assets/README.md) | Developer-maintained game assets and separate directories for future organization submissions |
 | [packages](packages/README.md) | [Offline game algorithms](packages/game-core/README.md) and [shared protocols](packages/protocol/README.md) |
 | [blockchain](blockchain/README.md) | Chain adapters, transaction submission, authoritative validation and settlement |
-| [frontend](frontend/README.md) | User interaction, rendering and application coordination |
+| [web](web/README.md) | User interaction, rendering and application coordination |
 | [council](council/README.md) | Council, a planned static site for public suggestions and role-based project governance. Both sections are open to visitors. Documentation only |
-| [backend](backend/README.md) | API, sessions and service integration |
-| [world-node](world-node/README.md) | Local originals and authorized caches |
+| [world-node](world-node/README.md) | Off-chain API, sessions, private originals and authorized caches |
 | [experiments](experiments/README.md) · `npm run experiments:world` | Offline simulations and prototypes with independent tests and builds |
 | [scripts](scripts/README.md) · [CI](.github/README.md) | Workspace tooling and automation |
 | [docs](docs/README.md) | Requirements, designs, progress, completed work, changes and notes |
@@ -127,9 +126,9 @@ Read [AGENTS.md](AGENTS.md) and the README covering the target module before edi
 | `npm run vara:genesis:test` | Test exploration, purchases, and gathering on an isolated instance on a running local chain |
 | `npm run build` then `npm start` | Serve the built app and API on [port 3001](http://127.0.0.1:3001/) |
 
-Use [API health](http://127.0.0.1:3001/api/health) to check the backend and [Vara status](http://127.0.0.1:3001/api/networks/vara) to inspect the connected chain. Public testnet and mainnet support network checks and navigation only. See the [network setup guide](docs/development/blockchain/vara/vara.md) and [environment example](.env.example) for RPC settings and local contract tests.
+Use [API health](http://127.0.0.1:3001/api/health) to check the world node and [Vara status](http://127.0.0.1:3001/api/networks/vara) to inspect the connected chain. Public testnet and mainnet support network checks and navigation only. See the [network setup guide](docs/development/blockchain/vara/vara.md) and [environment example](.env.example) for RPC settings and local contract tests.
 
-The [React and Babylon.js client](frontend) connects to the [Fastify API](backend) and [Vara SDK and contracts](blockchain/vara). Shared [protocol types](packages/protocol) and [game rules](packages/game-core) live in separate packages. The [world node](world-node) handles player-side storage. Start with the [documentation index](docs/README.md). The [architecture guide](docs/architecture/overview.md) and [design documents](docs/requirements/README.md) are in Chinese.
+The [React and Babylon.js client](web) connects to the [Fastify API](world-node/src/api) and [Vara SDK and contracts](blockchain/vara). Shared [protocol types](packages/protocol) and [game rules](packages/game-core) live in separate packages. The [world node](world-node) handles player-side storage. Start with the [documentation index](docs/README.md). The [architecture guide](docs/architecture/overview.md) and [design documents](docs/requirements/README.md) are in Chinese.
 
 ## Acknowledgments
 

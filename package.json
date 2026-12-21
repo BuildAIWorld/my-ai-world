@@ -9,14 +9,14 @@
   "workspaces": [
     "packages/*",
     "blockchain/*",
-    "backend",
-    "frontend",
+    "world-node",
+    "web",
     "experiments"
   ],
   "scripts": {
     "dev": "tsc -b packages/protocol packages/game-core blockchain/vara && node --env-file-if-exists=.env scripts/run.mjs dev",
     "typecheck": "tsc -b && tsc -p tsconfig.test.json",
-    "test": "tsc -b packages/protocol packages/game-core blockchain/vara && tsx --test scripts/*.test.mjs packages/*/test/*.test.ts blockchain/*/test/*.test.ts blockchain/vara/test/*.test.mjs frontend/test/*.test.ts backend/test/*.test.ts world-node/test/*.test.ts",
+    "test": "tsc -b packages/protocol packages/game-core blockchain/vara && tsx --test scripts/*.test.mjs packages/*/test/*.test.ts blockchain/*/test/*.test.ts blockchain/vara/test/*.test.mjs web/test/*.test.ts world-node/test/*.test.ts",
     "build": "npm run typecheck && npm run build -w @myaiworld/web",
     "start": "node --env-file-if-exists=.env scripts/run.mjs start",
     "check": "npm run build && npm test",

@@ -117,7 +117,7 @@ npm run vara:fund -- YOUR_PUBLIC_ADDRESS
 
 [Council](council/README.md)은 프로젝트 현황과 운영 권한을 확인하는 독립 정적 사이트로 기획 중입니다. 현재는 문서만 있습니다.
 
-[React와 Babylon.js 기반 클라이언트](frontend)는 [Fastify API](backend) 및 [Vara SDK와 컨트랙트](blockchain/vara)에 연결됩니다. [프로토콜 타입](packages/protocol)과 [게임 규칙](packages/game-core)은 별도의 공유 패키지에서 관리합니다. [월드 노드](world-node)는 플레이어 측 데이터 저장을 담당합니다. [아키텍처 가이드](docs/architecture/overview.md)와 [설계 문서](docs/requirements/README.md)는 중국어로 작성되어 있습니다.
+[React와 Babylon.js 기반 클라이언트](web)는 [Fastify API](world-node/src/api) 및 [Vara SDK와 컨트랙트](blockchain/vara)에 연결됩니다. [프로토콜 타입](packages/protocol)과 [게임 규칙](packages/game-core)은 별도의 공유 패키지에서 관리합니다. [월드 노드](world-node)는 플레이어 측 데이터 저장을 담당합니다. [아키텍처 가이드](docs/architecture/overview.md)와 [설계 문서](docs/requirements/README.md)는 중국어로 작성되어 있습니다.
 
 ## 감사의 말
 

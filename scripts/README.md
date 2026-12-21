@@ -2,7 +2,7 @@
 
 [上级目录](../README.md) · [开发约定](../AGENTS.md)
 
-[run.mjs](run.mjs) 协调跨包开发、启动及冒烟检查。单链部署放在对应链的 scripts，业务逻辑放在所属模块。
+[run.mjs](run.mjs) 协调跨包开发、启动及冒烟检查。开发模式启动 @myaiworld/world-node 和 @myaiworld/web，构建模式由 world-node/dist/index.js 提供 web/dist。单链部署放在对应链的 scripts，业务逻辑放在所属模块。
 
 ## 目录职责检查
 

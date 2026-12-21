@@ -11,10 +11,10 @@
       "path": "blockchain/vara"
     },
     {
-      "path": "backend"
+      "path": "world-node"
     },
     {
-      "path": "frontend"
+      "path": "web"
     }
   ]
 }
