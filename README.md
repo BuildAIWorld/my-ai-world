@@ -6,9 +6,22 @@
 
 **Let AI build the World on Blockchain.**
 
-My AI World is a simulation game where each blockchain represents a continent. On Vara, the first continent, you can explore the Unclaimed Lands, buy a plot with test tokens and gather resources. The local development world runs on Vara DEV.
+**My AI World** is both a fascinating thought experiment and a fun game. It aims to build a true metaverse — a digital world that mirrors real-world production, economic activity, and social governance through AI and blockchain.
+
+**My AI World** will launch on **[Vara Network](https://vara.network/)**. Each blockchain represents a continent, and **Vara** will be the first. Here, players will create a world of their own. They start with no countries or borders and need no passport to explore, buy land, or gather resources. In time, residents will be able to found countries together.
 
 [Visit the website](https://buildaiworld.github.io/) · [Run the game locally](#game) · [Read the project documentation](https://github.com/BuildAIWorld/docs)
+
+## World Philosophy
+
+- **AI Drives Development** — The entire project is developed by AI (**OpenAI Codex**).
+- **Blockchain Provides the World's Infrastructure** — The economy, asset ownership, transaction settlement, and social governance are built on decentralized blockchain networks.
+- **AI Powers Production** — All resources and assets in the world are created by AI. Players can design and customize their own digital assets using natural language.
+- **Humans Design and Decide** — Developers design the rules of the world, while players decide how to live, create, and trade. Humans provide imagination and judgment. AI handles production and execution.
+
+**Humans define the world. AI creates it. Blockchain governs it.**
+
+**Playable today on local Vara DEV.** The [Unclaimed Lands](http://127.0.0.1:3001/vara) have no national government. Individual plots can still be privately owned. The four principles above describe our vision for the full game.
 
 ## Quick start
 
