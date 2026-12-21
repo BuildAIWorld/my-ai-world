@@ -53,15 +53,15 @@ test('root, top-level and docs guides cannot be inherited', (t) => {
 
 test('independent checkouts remain covered when ignored by the parent', (t) => {
   const { cwd, write, run } = fixture(t)
-  write('.gitignore', '/docs/\n/blockchain/\n')
-  for (const name of ['docs', 'blockchain']) {
+  write('.gitignore', '/docs/\n/blockchain/\n/packages/\n')
+  for (const name of ['docs', 'blockchain', 'packages']) {
     write(name + '/README.md')
     execFileSync('git', ['init', '-q', name], { cwd })
     write(name + '/src/example.txt')
   }
   const check = run()
   assert.equal(check.status, 1)
-  for (const name of ['docs', 'blockchain']) {
+  for (const name of ['docs', 'blockchain', 'packages']) {
     assert.ok(check.stderr.includes(name + '/src/README.md'))
     write(name + '/src/README.md')
   }

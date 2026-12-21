@@ -1,5 +1,17 @@
 # MyAIWorld 开发约定
 
+## 共享文档只读本地副本
+
+遇到 https://github.com/BuildAIWorld/docs 及其文件、目录链接，直接读本机 docs，不请求 GitHub 网页、API 或远程 raw 文件，不要自动 clone、fetch、pull。以下路径从仓库根计算，不从当前文件或 shell 子目录计算。
+
+父工程根的 docs/ 是文档根。 文档根为 ./docs，先定位 ./docs/README.md。
+
+- 仓库首页读取文档根 README.md。去掉链接中的 /blob/main/、/tree/main/ 或 /raw/main/，把余下的相对路径接到文档根。目录读其 README.md。查询参数不属于路径，# 后是标题锚点。URL 解码后不得越出文档根。
+- 例如 https://github.com/BuildAIWorld/docs/blob/main/development/packages/README.md#pkg-0001-公共分发 对应 ./docs/development/packages/README.md，在文件内找 PKG-0001。main 引用以本地工作树为准，包括尚未提交的修订。
+- 固定提交、标签或特定分支使用本地 git -C <文档根> show <版本>:<相对路径>，不要切换共享工作树。缺少检出、版本或文件时说明缺失的本地路径并询问，不要自行改读远程或替换版本。公共包的独立安装、构建和测试不依赖私有文档。
+
+本机当前路径为 ./docs。未拆出的 web、world-node、assets 等从父工程根定位 ./docs。
+
 ## 写入文件前
 
 1. 先读根 README 职责表与 [docs/README.md](https://github.com/BuildAIWorld/docs/blob/main/README.md)。按主题查看当前进度、有效需求、技术方案和近期变更。涉及已验收行为时核对原验收范围。结合当前源码和测试确认实现程度。
@@ -61,4 +73,4 @@
 
 ## 多仓工作区
 
-docs 和 blockchain 是同级独立 Git 仓库。分别执行 git -C docs status 和 git -C blockchain status，在实际修改的仓库逐项检查差异、暂存及提交。父仓忽略这两个路径，禁止强行纳入父仓。子仓仍须遵守其根 AGENTS.md 和本工作区开发约定。统一文档仅写入 docs。确认联合版本时按 scripts/README.md 更新 repositories.json，不得隐式切换其他窗口的分支或覆盖工作区。
+docs、blockchain 和 packages 是同级独立 Git 仓库。分别执行 git -C docs status、git -C blockchain status 和 git -C packages status，在实际修改的仓库逐项检查差异、暂存及提交。父仓忽略这三个路径，禁止强行纳入父仓。子仓仍须遵守其根 AGENTS.md 和本工作区开发约定。统一文档仅写入 docs。确认联合版本时按 scripts/README.md 更新 repositories.json，不得隐式切换其他窗口的分支或覆盖工作区。

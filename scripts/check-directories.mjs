@@ -15,7 +15,7 @@ function projectFiles(dir) {
     .map((file) => path.join(dir, file))
 }
 const files = projectFiles('.')
-for (const repo of ['docs', 'blockchain']) {
+for (const repo of ['docs', 'blockchain', 'packages']) {
   if (existsSync(path.join(root, repo, '.git'))) files.push(...projectFiles(repo))
 }
 const dirs = new Set(['.'])

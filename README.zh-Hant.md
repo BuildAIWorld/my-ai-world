@@ -118,7 +118,7 @@ npm run vara:fund -- YOUR_PUBLIC_ADDRESS
 
 [世界議事廳](council/README.md)規劃為公開查詢與專案治理的獨立靜態網站，目前僅有文件。
 
-[React 與 Babylon.js 用戶端](web)連接 [Fastify API](world-node/src/api) 和 [Vara SDK 與合約](https://github.com/BuildAIWorld/blockchain/tree/main/vara)。[協議型別](packages/protocol)和[遊戲規則](packages/game-core)分別放在獨立的共用套件中。[世界節點](world-node)負責玩家端儲存。更多細節見[架構指南](https://github.com/BuildAIWorld/docs/blob/main/architecture/overview.md)和[設計文件](https://github.com/BuildAIWorld/docs/blob/main/requirements/README.md)（中文）。
+[React 與 Babylon.js 用戶端](web)連接 [Fastify API](world-node/src/api) 和 [Vara SDK 與合約](https://github.com/BuildAIWorld/blockchain/tree/main/vara)。[協議型別](https://github.com/BuildAIWorld/packages/tree/main/protocol)和[遊戲規則](https://github.com/BuildAIWorld/packages/tree/main/game-core)分別放在獨立的共用套件中。[世界節點](world-node)負責玩家端儲存。更多細節見[架構指南](https://github.com/BuildAIWorld/docs/blob/main/architecture/overview.md)和[設計文件](https://github.com/BuildAIWorld/docs/blob/main/requirements/README.md)（中文）。
 
 ## 致謝
 

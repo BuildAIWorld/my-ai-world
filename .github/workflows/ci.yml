@@ -24,7 +24,7 @@ jobs:
           persist-credentials: false
       - id: pins
         run: |
-          for repo in docs blockchain; do
+          for repo in docs blockchain packages; do
             ref=$(jq -er --arg repo "$repo" '.[$repo] | select(test("^[0-9a-f]{40}$"))' repositories.json)
             echo "$repo=$ref" >> "$GITHUB_OUTPUT"
           done
@@ -41,6 +41,12 @@ jobs:
           path: blockchain
           ref: ${{ steps.pins.outputs.blockchain }}
           token: ${{ secrets.BUILDAIWORLD_READ_TOKEN }}
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: BuildAIWorld/packages
+          path: packages
+          ref: ${{ steps.pins.outputs.packages }}
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:

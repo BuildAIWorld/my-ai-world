@@ -19,6 +19,6 @@
 
 ## 独立检出与联合检查
 
-根目录 [repositories.json](../repositories.json) 固定 docs、blockchain 两个独立仓的组合。首次检出父工程后用有权访问 BuildAIWorld 两个私有仓的 SSH 身份执行 `node scripts/checkout.mjs`，再执行 `npm ci`。已有副本只报告提交与改动，绝不自动更新或清理。新检出落后于远端时按清单分离检出，开发前先切工作分支。版本升级时先在子仓提交并推送，通过联合检查后更新清单。
+根目录 [repositories.json](../repositories.json) 固定 docs、blockchain、packages 三个独立仓的组合。首次检出父工程后用有权访问 BuildAIWorld 两个私有仓的 SSH 身份执行 `node scripts/checkout.mjs`，再执行 `npm ci`。已有副本只报告提交与改动，绝不自动更新或清理。新检出落后于远端时按清单分离检出，开发前先切工作分支。版本升级时先在子仓提交并推送，通过联合检查后更新清单。
 
-目录检查器分别列出父仓及同级两个检出的跟踪文件与未忽略新文件。根 npm run check 额外运行链上 ABI 文档核对。根链命令转交环境变量，个人配置留在父工程 .env。各子仓在自己的目录提交、推送和拉取，父仓不跟踪其文件或内部 Git 元数据。
+目录检查器分别列出父仓及同级三个检出的跟踪文件与未忽略新文件。根 npm run check 额外运行链上 ABI 文档核对。根链命令转交环境变量，个人配置留在父工程 .env。各子仓在自己的目录提交、推送和拉取，父仓不跟踪其文件或内部 Git 元数据。

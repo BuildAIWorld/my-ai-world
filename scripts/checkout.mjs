@@ -6,7 +6,7 @@ import revisions from '../repositories.json' with { type: 'json' }
 
 const cwd = fileURLToPath(new URL('../', import.meta.url))
 const git = (...args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim()
-for (const name of ['docs', 'blockchain']) {
+for (const name of ['docs', 'blockchain', 'packages']) {
   const revision = revisions[name]
   if (!/^[a-f0-9]{40}$/.test(revision)) throw Error('Invalid revision for ' + name)
   const target = new URL('../' + name + '/', import.meta.url)

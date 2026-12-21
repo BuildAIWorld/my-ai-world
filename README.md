@@ -109,7 +109,7 @@ Read [AGENTS.md](AGENTS.md) and the README covering the target module before edi
 | Directory | Responsibility |
 | --- | --- |
 | [assets](assets/README.md) | Developer-maintained game assets and separate directories for future organization submissions |
-| [packages](packages/README.md) | [Offline game algorithms](packages/game-core/README.md) and [shared protocols](packages/protocol/README.md) |
+| [packages](https://github.com/BuildAIWorld/packages/blob/main/README.md) | [Offline game algorithms](https://github.com/BuildAIWorld/packages/blob/main/game-core/README.md) and [shared protocols](https://github.com/BuildAIWorld/packages/blob/main/protocol/README.md) |
 | [blockchain](https://github.com/BuildAIWorld/blockchain/blob/main/README.md) | Chain adapters, transaction submission, authoritative validation and settlement |
 | [web](web/README.md) | User interaction, rendering and application coordination |
 | [council](council/README.md) | Council, a planned static site for public suggestions and role-based project governance. Both sections are open to visitors. Documentation only |
@@ -129,7 +129,7 @@ Read [AGENTS.md](AGENTS.md) and the README covering the target module before edi
 
 Use [API health](http://127.0.0.1:3001/api/health) to check the world node and [Vara status](http://127.0.0.1:3001/api/networks/vara) to inspect the connected chain. Public testnet and mainnet support network checks and navigation only. See the [network setup guide](https://github.com/BuildAIWorld/docs/blob/main/development/blockchain/vara/vara.md) and [environment example](.env.example) for RPC settings and local contract tests.
 
-The [React and Babylon.js client](web) connects to the [Fastify API](world-node/src/api) and [Vara SDK and contracts](https://github.com/BuildAIWorld/blockchain/tree/main/vara). Shared [protocol types](packages/protocol) and [game rules](packages/game-core) live in separate packages. The [world node](world-node) handles player-side storage. Start with the [documentation index](https://github.com/BuildAIWorld/docs/blob/main/README.md). The [architecture guide](https://github.com/BuildAIWorld/docs/blob/main/architecture/overview.md) and [design documents](https://github.com/BuildAIWorld/docs/blob/main/requirements/README.md) are in Chinese.
+The [React and Babylon.js client](web) connects to the [Fastify API](world-node/src/api) and [Vara SDK and contracts](https://github.com/BuildAIWorld/blockchain/tree/main/vara). Shared [protocol types](https://github.com/BuildAIWorld/packages/tree/main/protocol) and [game rules](https://github.com/BuildAIWorld/packages/tree/main/game-core) live in separate packages. The [world node](world-node) handles player-side storage. Start with the [documentation index](https://github.com/BuildAIWorld/docs/blob/main/README.md). The [architecture guide](https://github.com/BuildAIWorld/docs/blob/main/architecture/overview.md) and [design documents](https://github.com/BuildAIWorld/docs/blob/main/requirements/README.md) are in Chinese.
 
 ## Acknowledgments
 

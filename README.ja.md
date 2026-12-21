@@ -118,7 +118,7 @@ npm run vara:fund -- YOUR_PUBLIC_ADDRESS
 
 [Council](council/README.md) はプロジェクトの状況を公開し、運営権限を管理する独立した静的サイトとして計画中です。現在はドキュメントのみです。
 
-[React と Babylon.js のクライアント](web)は [Fastify API](world-node/src/api) と [Vara SDK およびコントラクト](https://github.com/BuildAIWorld/blockchain/tree/main/vara)に接続します。[プロトコルの型定義](packages/protocol)と[ゲームのルール](packages/game-core)は別々の共有パッケージにまとめています。[ワールドノード](world-node)はプレイヤー側のデータ保存を担当します。[アーキテクチャガイド](https://github.com/BuildAIWorld/docs/blob/main/architecture/overview.md)と[設計資料](https://github.com/BuildAIWorld/docs/blob/main/requirements/README.md)は中国語です。
+[React と Babylon.js のクライアント](web)は [Fastify API](world-node/src/api) と [Vara SDK およびコントラクト](https://github.com/BuildAIWorld/blockchain/tree/main/vara)に接続します。[プロトコルの型定義](https://github.com/BuildAIWorld/packages/tree/main/protocol)と[ゲームのルール](https://github.com/BuildAIWorld/packages/tree/main/game-core)は別々の共有パッケージにまとめています。[ワールドノード](world-node)はプレイヤー側のデータ保存を担当します。[アーキテクチャガイド](https://github.com/BuildAIWorld/docs/blob/main/architecture/overview.md)と[設計資料](https://github.com/BuildAIWorld/docs/blob/main/requirements/README.md)は中国語です。
 
 ## 謝辞
 

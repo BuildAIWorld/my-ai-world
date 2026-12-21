@@ -21,3 +21,4 @@ mnemonic-seed.txt.*
 # Independent sibling repositories, pinned in repositories.json
 /docs/
 /blockchain/
+/packages/
