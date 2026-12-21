@@ -6,8 +6,10 @@ import { dirname, join } from 'node:path'
 import test from 'node:test'
 
 function fixture(t) {
-  const cwd = mkdtempSync(join(tmpdir(), 'directory-check-'))
-  t.after(() => rmSync(cwd, { recursive: true, force: true }))
+  const parent = mkdtempSync(join(tmpdir(), 'directory-check-'))
+  const cwd = join(parent, 'workspace')
+  mkdirSync(cwd)
+  t.after(() => rmSync(parent, { recursive: true, force: true }))
   execFileSync('git', ['init', '-q'], { cwd })
   function write(file, content = 'guide') {
     mkdirSync(dirname(join(cwd, file)), { recursive: true })
@@ -19,8 +21,11 @@ function fixture(t) {
     new URL('./check-directories.mjs', import.meta.url),
     join(cwd, 'scripts/check-directories.mjs'),
   )
-  const run = () =>
-    spawnSync(process.execPath, ['scripts/check-directories.mjs'], { cwd, encoding: 'utf8' })
+  const run = (...args) =>
+    spawnSync(process.execPath, ['scripts/check-directories.mjs', ...args], {
+      cwd,
+      encoding: 'utf8',
+    })
   return { cwd, write, run }
 }
 
@@ -51,19 +56,14 @@ test('root, top-level and docs guides cannot be inherited', (t) => {
   assert.match(check.stderr, /docs\/notes\/README.md/)
 })
 
-test('independent checkouts remain covered when ignored by the parent', (t) => {
+test('sibling checks use the manifest and the common parent', (t) => {
   const { cwd, write, run } = fixture(t)
-  write('.gitignore', '/docs/\n/blockchain/\n/packages/\n')
-  for (const name of ['docs', 'blockchain', 'packages']) {
-    write(name + '/README.md')
-    execFileSync('git', ['init', '-q', name], { cwd })
-    write(name + '/src/example.txt')
-  }
-  const check = run()
-  assert.equal(check.status, 1)
-  for (const name of ['docs', 'blockchain', 'packages']) {
-    assert.ok(check.stderr.includes(name + '/src/README.md'))
-    write(name + '/src/README.md')
-  }
+  write('repositories.json', JSON.stringify({ experiments: 'a'.repeat(40) }))
+  write('../experiments/README.md')
+  execFileSync('git', ['init', '-q', '../experiments'], { cwd })
+  write('../experiments/src/example.txt')
   assert.equal(run().status, 0)
+  assert.match(run('--siblings').stderr, /experiments\/src\/README.md/)
+  write('../experiments/src/README.md')
+  assert.equal(run('--siblings').status, 0)
 })

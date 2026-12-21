@@ -1,54 +1,17 @@
 {
-  "name": "my-ai-world",
-  "version": "0.1.0",
+  "name": "@myaiworld/workspace",
   "private": true,
+  "version": "0.1.0",
   "type": "module",
   "engines": {
     "node": ">=24"
   },
-  "workspaces": [
-    "packages/*",
-    "blockchain/*",
-    "world-node",
-    "web",
-    "experiments"
-  ],
   "scripts": {
-    "dev": "tsc -b packages/protocol packages/game-core blockchain/vara && node --env-file-if-exists=.env scripts/run.mjs dev",
-    "typecheck": "tsc -b && tsc -p tsconfig.test.json",
-    "test": "tsc -b packages/protocol packages/game-core blockchain/vara && tsx --test scripts/*.test.mjs packages/*/test/*.test.ts blockchain/*/test/*.test.ts blockchain/vara/test/*.test.mjs web/test/*.test.ts world-node/test/*.test.ts",
-    "build": "npm run typecheck && npm run build -w @myaiworld/web",
-    "start": "node --env-file-if-exists=.env scripts/run.mjs start",
-    "check": "npm run build && npm test && npm run check:docs -w @myaiworld/vara",
-    "experiments:world": "npm run world -w @myaiworld/experiments",
-    "experiments:neighborhood": "npm run neighborhood -w @myaiworld/experiments",
-    "experiments:blueprint": "npm run blueprint -w @myaiworld/experiments",
-    "experiments:test": "npm run test -w @myaiworld/experiments",
-    "experiments:build": "npm run build -w @myaiworld/experiments",
-    "vara:local": "tsc -b packages/protocol packages/game-core blockchain/vara && node --env-file-if-exists=.env scripts/run.mjs smoke",
-    "vara:install": "node blockchain/vara/node/gear.mjs",
-    "vara:node": "tsc -b packages/protocol packages/game-core blockchain/vara && node --env-file-if-exists=.env scripts/run.mjs node",
-    "vara:genesis": "tsc -b packages/protocol && node --env-file-if-exists=.env \"$npm_execpath\" run genesis -w @myaiworld/vara",
-    "vara:genesis:test": "tsc -b packages/protocol && node --env-file-if-exists=.env \"$npm_execpath\" run genesis:test -w @myaiworld/vara",
-    "vara:lifecycle:test": "tsc -b packages/protocol && node --env-file-if-exists=.env \"$npm_execpath\" run lifecycle:test -w @myaiworld/vara",
-    "vara:assets:test": "tsc -b packages/protocol && node --env-file-if-exists=.env \"$npm_execpath\" run assets:test -w @myaiworld/vara",
-    "vara:rules:test": "tsc -b packages/protocol && node --env-file-if-exists=.env \"$npm_execpath\" run rules:test -w @myaiworld/vara",
-    "vara:protocol:test": "tsc -b packages/protocol && node --env-file-if-exists=.env \"$npm_execpath\" run genesis:test -w @myaiworld/vara -- --fees",
-    "vara:deploy": "tsc -b packages/protocol && node --env-file-if-exists=.env \"$npm_execpath\" run deploy -w @myaiworld/vara --",
-    "vara:passport": "tsc -b packages/protocol && node --env-file-if-exists=.env \"$npm_execpath\" run passport -w @myaiworld/vara --",
-    "vara:fund": "tsc -b packages/protocol && node --env-file-if-exists=.env \"$npm_execpath\" run fund -w @myaiworld/vara --",
-    "vara:contract": "npm run contract -w @myaiworld/vara --",
-    "vara:land": "tsc -b packages/protocol && node --env-file-if-exists=.env \"$npm_execpath\" run land -w @myaiworld/vara --",
-    "vara:gather": "tsc -b packages/protocol && node --env-file-if-exists=.env \"$npm_execpath\" run gather -w @myaiworld/vara --",
-    "vara:expire": "tsc -b packages/protocol && node --env-file-if-exists=.env \"$npm_execpath\" run expire -w @myaiworld/vara --",
-    "vara:project": "tsc -b packages/protocol blockchain/vara && node --env-file-if-exists=.env blockchain/vara/scripts/project.mjs",
-    "vara:project:test": "tsc -b packages/protocol blockchain/vara && node blockchain/vara/scripts/project-test.mjs"
-  },
-  "devDependencies": {
-    "@types/node": "^24.0.0",
-    "concurrently": "^10.0.0",
-    "prettier": "^3.6.0",
-    "tsx": "^4.23.0",
-    "typescript": "~5.9.3"
+    "test": "node --test scripts/*.test.mjs && node scripts/check-directories.mjs",
+    "checkout": "node scripts/checkout.mjs --clone",
+    "status": "node scripts/checkout.mjs",
+    "check": "npm test && node scripts/check-directories.mjs --siblings && npm run status",
+    "dev": "node scripts/run.mjs dev",
+    "start": "node scripts/run.mjs start"
   }
 }

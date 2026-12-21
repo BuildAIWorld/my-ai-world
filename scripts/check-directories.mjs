@@ -5,9 +5,9 @@ import { posix as path } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-function projectFiles(dir) {
+function projectFiles(dir, base = root) {
   return execFileSync('git', ['ls-files', '-co', '--exclude-standard', '-z'], {
-    cwd: path.join(root, dir),
+    cwd: path.join(base, dir),
     encoding: 'utf8',
   })
     .split('\0')
@@ -15,13 +15,22 @@ function projectFiles(dir) {
     .map((file) => path.join(dir, file))
 }
 const files = projectFiles('.')
-for (const repo of ['docs', 'blockchain', 'packages']) {
-  if (existsSync(path.join(root, repo, '.git'))) files.push(...projectFiles(repo))
+const siblings = new Set()
+if (process.argv.includes('--siblings')) {
+  const pins = JSON.parse(readFileSync(path.join(root, 'repositories.json'), 'utf8'))
+  for (const repo of Object.keys(pins)) {
+    if (!/^[a-z][a-z0-9-]*$/.test(repo)) throw Error('Invalid repository name')
+    if (existsSync(path.join(root, '..', repo, '.git'))) {
+      siblings.add(repo)
+      files.push(...projectFiles(repo, path.join(root, '..')))
+    }
+  }
 }
+const location = (file) => path.join(root, siblings.has(file.split('/')[0]) ? '..' : '.', file)
 const dirs = new Set(['.'])
 const guides = new Set()
 for (const file of files) {
-  if (!file || !existsSync(path.join(root, file))) continue
+  if (!file || !existsSync(location(file))) continue
   if (path.basename(file) === 'README.md') guides.add(path.dirname(file))
   for (let dir = path.dirname(file); !dirs.has(dir); dir = path.dirname(dir)) dirs.add(dir)
 }
@@ -35,7 +44,7 @@ function coveredByParent(dir) {
   while (parent !== '.' && !guides.has(parent)) parent = path.dirname(parent)
   if (parent === '.') return false
   if (!coverage.has(parent)) {
-    const guide = readFileSync(path.join(root, parent, 'README.md'), 'utf8')
+    const guide = readFileSync(location(parent + '/README.md'), 'utf8')
     const entries = guide.matchAll(/^[-*][ \t]+`([^`\r\n]+)\/`[ \t]+\S/gm)
     coverage.set(parent, new Set(Array.from(entries, (entry) => entry[1])))
   }

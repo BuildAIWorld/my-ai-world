@@ -17,8 +17,3 @@ mnemonic-seed.txt.*
 
 # Local runtime state and developer secrets stay inside each component
 .local/
-
-# Independent sibling repositories, pinned in repositories.json
-/docs/
-/blockchain/
-/packages/
