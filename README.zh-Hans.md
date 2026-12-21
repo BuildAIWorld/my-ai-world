@@ -2,7 +2,7 @@
   <img src="assets/system/static/logo.svg" width="78" align="middle" alt="" /><img src="assets/system/static/wordmark.svg" width="222" align="middle" alt="My AI World" />
 </h1>
 
-![森林村庄与火山村庄隔河相望，木桥连接两岸。左上角是雪地，右下角是热带海岸。](docs/assets/myaiworld-banner.jpg)
+![森林村庄与火山村庄隔河相望，木桥连接两岸。左上角是雪地，右下角是热带海岸。](https://github.com/BuildAIWorld/docs/raw/main/assets/myaiworld-banner.jpg)
 
 <p align="center"><em>Let AI build the World on Blockchain.</em></p>
 
@@ -31,9 +31,10 @@
 
 ### 1. 启动本地世界
 
+在父工作区根目录执行。SSH 账户需有两个私有仓库的读取权限。
+
 ```sh
-git clone https://github.com/devilyouwei/my-ai-world.git
-cd my-ai-world
+node scripts/checkout.mjs
 npm ci
 npm run dev
 ```
@@ -51,7 +52,7 @@ rustup target add wasm32v1-none
 npm run vara:genesis
 ```
 
-脚本会构建或复用整个大陆共用的[无主之地合约](blockchain/vara/contracts/genesis/README.md)。打开[无主之地](http://127.0.0.1:5173/vara)，确认能看到 12 个创世中心。游客无需登录即可浏览。旧版 Aurora 和 Solara 的产权与库存独立保存，新世界无需部署旧版合约。
+脚本会构建或复用整个大陆共用的[无主之地合约](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md)。打开[无主之地](http://127.0.0.1:5173/vara)，确认能看到 12 个创世中心。游客无需登录即可浏览。旧版 Aurora 和 Solara 的产权与库存独立保存，新世界无需部署旧版合约。
 
 ### 3. 领取开发币并登录
 
@@ -77,7 +78,7 @@ npm run vara:fund -- YOUR_PUBLIC_ADDRESS
 
 ### 先探索，再决定是否购地
 
-**发现可售地，获得的是限时优先购买权。购地成功后才取得产权。** 公共地始终向所有人开放。下表仅列出[本地开发合约](blockchain/vara/contracts/genesis/README.md)的参数，网络费另计。
+**发现可售地，获得的是限时优先购买权。购地成功后才取得产权。** 公共地始终向所有人开放。下表仅列出[本地开发合约](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md)的参数，网络费另计。
 
 | 操作 | 本地开发链规则 |
 | --- | --- |
@@ -97,9 +98,9 @@ npm run vara:fund -- YOUR_PUBLIC_ADDRESS
 
 ### 自定义设计 · 离线原型
 
-运行 `npm run experiments:blueprint` 体验[蓝图原型](docs/experiments/infrastructure/blueprint.md)。示例用 214 字节记录一个房间和两张同款桌子，再用 18 个长方体还原场景。该实验独立于游戏运行。
+运行 `npm run experiments:blueprint` 体验[蓝图原型](https://github.com/BuildAIWorld/docs/blob/main/experiments/infrastructure/blueprint.md)。示例用 214 字节记录一个房间和两张同款桌子，再用 18 个长方体还原场景。该实验独立于游戏运行。
 
-[计划功能](docs/notes/feature-outlook.md#计划功能)
+[计划功能](https://github.com/BuildAIWorld/docs/blob/main/notes/feature-outlook.md#计划功能)
 
 ## 开发指南
 
@@ -109,13 +110,13 @@ npm run vara:fund -- YOUR_PUBLIC_ADDRESS
 | --- | --- |
 | [assets](assets/README.md) | 开发团队维护的系统素材与玩家组织投稿预留区。个人作品不入库 |
 | [packages](packages/README.md) | [离线游戏算法](packages/game-core/README.md)与[共享协议](packages/protocol/README.md) |
-| [blockchain](blockchain/README.md) | 链适配、交易、权威校验、记录与结算 |
+| [blockchain](https://github.com/BuildAIWorld/blockchain/blob/main/README.md) | 链适配、交易、权威校验、记录与结算 |
 | [web](web/README.md) | 交互、渲染和客户端流程 |
 | [council](council/README.md) | 世界议事厅，公众签名建议与项目按岗治理。两厅公开，尚未开发 |
 | [world-node](world-node/README.md) | 链下 API、会话、私人原件和授权缓存 |
 | [experiments](experiments/README.md) · `npm run experiments:world` | 独立运行、测试和构建的模拟实验与原型 |
 | [scripts](scripts/README.md) · [CI](.github/README.md) | 工程工具和自动化检查 |
-| [docs](docs/README.md) | 需求、技术设计、实现进度和历史实验 |
+| [docs](https://github.com/BuildAIWorld/docs/blob/main/README.md) | 需求、技术设计、实现进度和历史实验 |
 
 | 命令 | 用途 |
 | --- | --- |
@@ -126,9 +127,9 @@ npm run vara:fund -- YOUR_PUBLIC_ADDRESS
 | `npm run vara:genesis:test` | 在运行中的本地链上使用独立实例测试探索、购地与采集 |
 | `npm run build` 后运行 `npm start` | 在[端口 3001](http://127.0.0.1:3001/) 提供构建后的应用和 API |
 
-通过 [API 健康检查](http://127.0.0.1:3001/api/health)确认后端可用，通过 [Vara 状态](http://127.0.0.1:3001/api/networks/vara)查看当前连接的链。公共测试网和主网目前仅支持网络检查和地图导航。RPC 设置和本地合约测试步骤见[网络配置指南](docs/development/blockchain/vara/vara.md)和[环境变量示例](.env.example)。
+通过 [API 健康检查](http://127.0.0.1:3001/api/health)确认后端可用，通过 [Vara 状态](http://127.0.0.1:3001/api/networks/vara)查看当前连接的链。公共测试网和主网目前仅支持网络检查和地图导航。RPC 设置和本地合约测试步骤见[网络配置指南](https://github.com/BuildAIWorld/docs/blob/main/development/blockchain/vara/vara.md)和[环境变量示例](.env.example)。
 
-[React 与 Babylon.js 客户端](web)连接 [Fastify API](world-node/src/api) 和 [Vara SDK 与合约](blockchain/vara)。[协议类型](packages/protocol)和[游戏规则](packages/game-core)分别放在独立的共享包中。[世界节点](world-node)负责玩家端存储。开发前先查[文档总导航](docs/README.md)。更多细节见[架构指南](docs/architecture/overview.md)和[设计文档](docs/requirements/README.md)（中文）。
+[React 与 Babylon.js 客户端](web)连接 [Fastify API](world-node/src/api) 和 [Vara SDK 与合约](https://github.com/BuildAIWorld/blockchain/tree/main/vara)。[协议类型](packages/protocol)和[游戏规则](packages/game-core)分别放在独立的共享包中。[世界节点](world-node)负责玩家端存储。开发前先查[文档总导航](https://github.com/BuildAIWorld/docs/blob/main/README.md)。更多细节见[架构指南](https://github.com/BuildAIWorld/docs/blob/main/architecture/overview.md)和[设计文档](https://github.com/BuildAIWorld/docs/blob/main/requirements/README.md)（中文）。
 
 ## 致谢
 

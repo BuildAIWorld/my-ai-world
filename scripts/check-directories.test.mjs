@@ -21,7 +21,7 @@ function fixture(t) {
   )
   const run = () =>
     spawnSync(process.execPath, ['scripts/check-directories.mjs'], { cwd, encoding: 'utf8' })
-  return { write, run }
+  return { cwd, write, run }
 }
 
 test('a module can describe small subdirectories individually', (t) => {
@@ -49,4 +49,21 @@ test('root, top-level and docs guides cannot be inherited', (t) => {
   assert.equal(check.status, 1)
   assert.match(check.stderr, /app\/README.md/)
   assert.match(check.stderr, /docs\/notes\/README.md/)
+})
+
+test('independent checkouts remain covered when ignored by the parent', (t) => {
+  const { cwd, write, run } = fixture(t)
+  write('.gitignore', '/docs/\n/blockchain/\n')
+  for (const name of ['docs', 'blockchain']) {
+    write(name + '/README.md')
+    execFileSync('git', ['init', '-q', name], { cwd })
+    write(name + '/src/example.txt')
+  }
+  const check = run()
+  assert.equal(check.status, 1)
+  for (const name of ['docs', 'blockchain']) {
+    assert.ok(check.stderr.includes(name + '/src/README.md'))
+    write(name + '/src/README.md')
+  }
+  assert.equal(run().status, 0)
 })

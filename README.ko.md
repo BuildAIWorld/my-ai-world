@@ -2,7 +2,7 @@
   <img src="assets/system/static/logo.svg" width="78" align="middle" alt="" /><img src="assets/system/static/wordmark.svg" width="222" align="middle" alt="My AI World" />
 </h1>
 
-![숲속 마을과 화산 마을 사이로 흐르는 강에 짧은 나무다리가 놓여 있다. 왼쪽 위에는 설원, 오른쪽 아래에는 열대 해안이 보인다.](docs/assets/myaiworld-banner.jpg)
+![숲속 마을과 화산 마을 사이로 흐르는 강에 짧은 나무다리가 놓여 있다. 왼쪽 위에는 설원, 오른쪽 아래에는 열대 해안이 보인다.](https://github.com/BuildAIWorld/docs/raw/main/assets/myaiworld-banner.jpg)
 
 <p align="center"><em>Let AI build the World on Blockchain.</em></p>
 
@@ -31,9 +31,10 @@
 
 ### 1. 로컬에서 월드 실행하기
 
+상위 작업 공간에서 실행합니다. 두 비공개 저장소에 대한 SSH 읽기 권한이 필요합니다.
+
 ```sh
-git clone https://github.com/devilyouwei/my-ai-world.git
-cd my-ai-world
+node scripts/checkout.mjs
 npm ci
 npm run dev
 ```
@@ -51,7 +52,7 @@ rustup target add wasm32v1-none
 npm run vara:genesis
 ```
 
-대륙 전체에서 사용하는 [무주지 컨트랙트](blockchain/vara/contracts/genesis/README.md)를 빌드하고, 일치하는 배포본이 있으면 재사용합니다. [무주지](http://127.0.0.1:5173/vara)에 접속해 창세 거점 12곳을 확인하세요. 로그인 없이도 둘러볼 수 있습니다. 이전 버전의 Aurora와 Solara는 소유권과 보유 자원을 별도로 관리하며, 새 월드에서는 이전 컨트랙트를 배포할 필요가 없습니다.
+대륙 전체에서 사용하는 [무주지 컨트랙트](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md)를 빌드하고, 일치하는 배포본이 있으면 재사용합니다. [무주지](http://127.0.0.1:5173/vara)에 접속해 창세 거점 12곳을 확인하세요. 로그인 없이도 둘러볼 수 있습니다. 이전 버전의 Aurora와 Solara는 소유권과 보유 자원을 별도로 관리하며, 새 월드에서는 이전 컨트랙트를 배포할 필요가 없습니다.
 
 ### 3. 개발용 토큰을 받고 로그인하기
 
@@ -77,7 +78,7 @@ npm run vara:fund -- YOUR_PUBLIC_ADDRESS
 
 ### 먼저 탐험하고 구매 결정하기
 
-**판매 가능한 땅을 발견하면 일정 기간 우선 구매권을 받습니다. 소유권은 구매가 완료된 뒤에 생깁니다.** 공유지는 누구나 이용할 수 있습니다. 아래 수치는 [로컬 개발용 컨트랙트](blockchain/vara/contracts/genesis/README.md)에만 적용되며 네트워크 수수료는 별도입니다.
+**판매 가능한 땅을 발견하면 일정 기간 우선 구매권을 받습니다. 소유권은 구매가 완료된 뒤에 생깁니다.** 공유지는 누구나 이용할 수 있습니다. 아래 수치는 [로컬 개발용 컨트랙트](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md)에만 적용되며 네트워크 수수료는 별도입니다.
 
 | 행동 | 로컬 개발 체인 규칙 |
 | --- | --- |
@@ -97,9 +98,9 @@ npm run vara:fund -- YOUR_PUBLIC_ADDRESS
 
 ### 맞춤 설계 · 오프라인 프로토타입
 
-`npm run experiments:blueprint`를 실행해 [설계도 프로토타입](docs/experiments/infrastructure/blueprint.md)을 사용해 보세요. 같은 디자인의 탁자 두 개가 놓인 방을 214바이트로 인코딩하고 직육면체 18개로 복원합니다. 게임과 별도로 실행되는 실험입니다.
+`npm run experiments:blueprint`를 실행해 [설계도 프로토타입](https://github.com/BuildAIWorld/docs/blob/main/experiments/infrastructure/blueprint.md)을 사용해 보세요. 같은 디자인의 탁자 두 개가 놓인 방을 214바이트로 인코딩하고 직육면체 18개로 복원합니다. 게임과 별도로 실행되는 실험입니다.
 
-[계획 중인 기능](docs/notes/feature-outlook.md#계획-중인-기능)
+[계획 중인 기능](https://github.com/BuildAIWorld/docs/blob/main/notes/feature-outlook.md#계획-중인-기능)
 
 ## 개발자 가이드
 
@@ -113,11 +114,11 @@ npm run vara:fund -- YOUR_PUBLIC_ADDRESS
 | `npm run vara:genesis:test` | 실행 중인 로컬 체인에서 별도 인스턴스로 탐험, 구매, 채집 테스트 |
 | `npm run build` 후 `npm start` | [3001번 포트](http://127.0.0.1:3001/)에서 빌드된 앱과 API 제공 |
 
-[API 상태 확인](http://127.0.0.1:3001/api/health)으로 백엔드가 작동하는지 확인하고 [Vara 상태](http://127.0.0.1:3001/api/networks/vara)에서 연결된 체인 정보를 확인하세요. 공개 테스트넷과 메인넷은 현재 네트워크 확인과 지도 탐색만 지원합니다. RPC 설정과 로컬 컨트랙트 테스트 방법은 [네트워크 설정 가이드](docs/development/blockchain/vara/vara.md)와 [환경 변수 예시](.env.example)를 참고하세요.
+[API 상태 확인](http://127.0.0.1:3001/api/health)으로 백엔드가 작동하는지 확인하고 [Vara 상태](http://127.0.0.1:3001/api/networks/vara)에서 연결된 체인 정보를 확인하세요. 공개 테스트넷과 메인넷은 현재 네트워크 확인과 지도 탐색만 지원합니다. RPC 설정과 로컬 컨트랙트 테스트 방법은 [네트워크 설정 가이드](https://github.com/BuildAIWorld/docs/blob/main/development/blockchain/vara/vara.md)와 [환경 변수 예시](.env.example)를 참고하세요.
 
 [Council](council/README.md)은 프로젝트 현황과 운영 권한을 확인하는 독립 정적 사이트로 기획 중입니다. 현재는 문서만 있습니다.
 
-[React와 Babylon.js 기반 클라이언트](web)는 [Fastify API](world-node/src/api) 및 [Vara SDK와 컨트랙트](blockchain/vara)에 연결됩니다. [프로토콜 타입](packages/protocol)과 [게임 규칙](packages/game-core)은 별도의 공유 패키지에서 관리합니다. [월드 노드](world-node)는 플레이어 측 데이터 저장을 담당합니다. [아키텍처 가이드](docs/architecture/overview.md)와 [설계 문서](docs/requirements/README.md)는 중국어로 작성되어 있습니다.
+[React와 Babylon.js 기반 클라이언트](web)는 [Fastify API](world-node/src/api) 및 [Vara SDK와 컨트랙트](https://github.com/BuildAIWorld/blockchain/tree/main/vara)에 연결됩니다. [프로토콜 타입](packages/protocol)과 [게임 규칙](packages/game-core)은 별도의 공유 패키지에서 관리합니다. [월드 노드](world-node)는 플레이어 측 데이터 저장을 담당합니다. [아키텍처 가이드](https://github.com/BuildAIWorld/docs/blob/main/architecture/overview.md)와 [설계 문서](https://github.com/BuildAIWorld/docs/blob/main/requirements/README.md)는 중국어로 작성되어 있습니다.
 
 ## 감사의 말
 

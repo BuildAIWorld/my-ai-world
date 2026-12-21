@@ -2,7 +2,7 @@
   <img src="assets/system/static/logo.svg" width="78" align="middle" alt="" /><img src="assets/system/static/wordmark.svg" width="222" align="middle" alt="My AI World" />
 </h1>
 
-![A short wooden bridge crosses a narrow river between forest and volcano villages. Snowy and tropical shores peek into opposite corners.](docs/assets/myaiworld-banner.jpg)
+![A short wooden bridge crosses a narrow river between forest and volcano villages. Snowy and tropical shores peek into opposite corners.](https://github.com/BuildAIWorld/docs/raw/main/assets/myaiworld-banner.jpg)
 
 <p align="center"><em>Let AI build the World on Blockchain.</em></p>
 
@@ -31,9 +31,10 @@ Use **macOS or Linux** on arm64 or x64 with **Node.js 24**, npm, Git, curl, and 
 
 ### 1. Start the local world
 
+From the parent workspace, use an SSH identity with read access to both private repositories.
+
 ```sh
-git clone https://github.com/devilyouwei/my-ai-world.git
-cd my-ai-world
+node scripts/checkout.mjs
 npm ci
 npm run dev
 ```
@@ -51,7 +52,7 @@ rustup target add wasm32v1-none
 npm run vara:genesis
 ```
 
-This builds or reuses the [Wilderness program](blockchain/vara/contracts/genesis/README.md) for the whole continent. Open [Unclaimed Lands](http://127.0.0.1:5173/vara) and look for 12 origins. You can browse as a guest. The old Aurora and Solara programs have separate inventories and ownership records. They are not required for this world.
+This builds or reuses the [Wilderness program](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md) for the whole continent. Open [Unclaimed Lands](http://127.0.0.1:5173/vara) and look for 12 origins. You can browse as a guest. The old Aurora and Solara programs have separate inventories and ownership records. They are not required for this world.
 
 ### 3. Fund a player and sign in
 
@@ -77,7 +78,7 @@ The first area spans 256 × 256 plots. Each of 12 randomly placed origins reveal
 
 ### Explore, then decide whether to buy
 
-**If you discover a plot for sale, you get the first chance to buy it. Ownership starts when the purchase is confirmed.** Public land stays open to everyone. The following values apply to the [local DEV contract](blockchain/vara/contracts/genesis/README.md) only. Network fees are separate.
+**If you discover a plot for sale, you get the first chance to buy it. Ownership starts when the purchase is confirmed.** Public land stays open to everyone. The following values apply to the [local DEV contract](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md) only. Network fees are separate.
 
 | Action | Rules on local DEV |
 | --- | --- |
@@ -97,9 +98,9 @@ Choose **Enter plot** on a revealed plot. Switch between the overview and third-
 
 ### Custom designs · offline prototype
 
-Run `npm run experiments:blueprint` to try the [blueprint prototype](docs/experiments/infrastructure/blueprint.md). It encodes a room with two instances of the same table design in 214 bytes and reconstructs it from 18 boxes. This experiment runs outside the game.
+Run `npm run experiments:blueprint` to try the [blueprint prototype](https://github.com/BuildAIWorld/docs/blob/main/experiments/infrastructure/blueprint.md). It encodes a room with two instances of the same table design in 214 bytes and reconstructs it from 18 boxes. This experiment runs outside the game.
 
-[Planned features](docs/notes/feature-outlook.md#planned-features)
+[Planned features](https://github.com/BuildAIWorld/docs/blob/main/notes/feature-outlook.md#planned-features)
 
 ## Developer guide
 
@@ -109,13 +110,13 @@ Read [AGENTS.md](AGENTS.md) and the README covering the target module before edi
 | --- | --- |
 | [assets](assets/README.md) | Developer-maintained game assets and separate directories for future organization submissions |
 | [packages](packages/README.md) | [Offline game algorithms](packages/game-core/README.md) and [shared protocols](packages/protocol/README.md) |
-| [blockchain](blockchain/README.md) | Chain adapters, transaction submission, authoritative validation and settlement |
+| [blockchain](https://github.com/BuildAIWorld/blockchain/blob/main/README.md) | Chain adapters, transaction submission, authoritative validation and settlement |
 | [web](web/README.md) | User interaction, rendering and application coordination |
 | [council](council/README.md) | Council, a planned static site for public suggestions and role-based project governance. Both sections are open to visitors. Documentation only |
 | [world-node](world-node/README.md) | Off-chain API, sessions, private originals and authorized caches |
 | [experiments](experiments/README.md) · `npm run experiments:world` | Offline simulations and prototypes with independent tests and builds |
 | [scripts](scripts/README.md) · [CI](.github/README.md) | Workspace tooling and automation |
-| [docs](docs/README.md) | Requirements, designs, progress, completed work, changes and notes |
+| [docs](https://github.com/BuildAIWorld/docs/blob/main/README.md) | Requirements, designs, progress, completed work, changes and notes |
 
 | Command | Purpose |
 | --- | --- |
@@ -126,9 +127,9 @@ Read [AGENTS.md](AGENTS.md) and the README covering the target module before edi
 | `npm run vara:genesis:test` | Test exploration, purchases, and gathering on an isolated instance on a running local chain |
 | `npm run build` then `npm start` | Serve the built app and API on [port 3001](http://127.0.0.1:3001/) |
 
-Use [API health](http://127.0.0.1:3001/api/health) to check the world node and [Vara status](http://127.0.0.1:3001/api/networks/vara) to inspect the connected chain. Public testnet and mainnet support network checks and navigation only. See the [network setup guide](docs/development/blockchain/vara/vara.md) and [environment example](.env.example) for RPC settings and local contract tests.
+Use [API health](http://127.0.0.1:3001/api/health) to check the world node and [Vara status](http://127.0.0.1:3001/api/networks/vara) to inspect the connected chain. Public testnet and mainnet support network checks and navigation only. See the [network setup guide](https://github.com/BuildAIWorld/docs/blob/main/development/blockchain/vara/vara.md) and [environment example](.env.example) for RPC settings and local contract tests.
 
-The [React and Babylon.js client](web) connects to the [Fastify API](world-node/src/api) and [Vara SDK and contracts](blockchain/vara). Shared [protocol types](packages/protocol) and [game rules](packages/game-core) live in separate packages. The [world node](world-node) handles player-side storage. Start with the [documentation index](docs/README.md). The [architecture guide](docs/architecture/overview.md) and [design documents](docs/requirements/README.md) are in Chinese.
+The [React and Babylon.js client](web) connects to the [Fastify API](world-node/src/api) and [Vara SDK and contracts](https://github.com/BuildAIWorld/blockchain/tree/main/vara). Shared [protocol types](packages/protocol) and [game rules](packages/game-core) live in separate packages. The [world node](world-node) handles player-side storage. Start with the [documentation index](https://github.com/BuildAIWorld/docs/blob/main/README.md). The [architecture guide](https://github.com/BuildAIWorld/docs/blob/main/architecture/overview.md) and [design documents](https://github.com/BuildAIWorld/docs/blob/main/requirements/README.md) are in Chinese.
 
 ## Acknowledgments
 

@@ -2,7 +2,7 @@
   <img src="assets/system/static/logo.svg" width="78" align="middle" alt="" /><img src="assets/system/static/wordmark.svg" width="222" align="middle" alt="My AI World" />
 </h1>
 
-![森林村莊與火山村莊隔河相望，木橋連接兩岸。左上角是雪地，右下角是熱帶海岸。](docs/assets/myaiworld-banner.jpg)
+![森林村莊與火山村莊隔河相望，木橋連接兩岸。左上角是雪地，右下角是熱帶海岸。](https://github.com/BuildAIWorld/docs/raw/main/assets/myaiworld-banner.jpg)
 
 <p align="center"><em>Let AI build the World on Blockchain.</em></p>
 
@@ -31,9 +31,10 @@
 
 ### 1. 啟動本機世界
 
+在父工作區根目錄執行。SSH 帳戶須有兩個私有倉庫的讀取權限。
+
 ```sh
-git clone https://github.com/devilyouwei/my-ai-world.git
-cd my-ai-world
+node scripts/checkout.mjs
 npm ci
 npm run dev
 ```
@@ -51,7 +52,7 @@ rustup target add wasm32v1-none
 npm run vara:genesis
 ```
 
-腳本會建置或沿用整個大陸共用的[無主之地合約](blockchain/vara/contracts/genesis/README.md)。打開[無主之地](http://127.0.0.1:5173/vara)，確認能看到 12 個創世中心。遊客無需登入即可瀏覽。舊版 Aurora 和 Solara 的產權與庫存獨立保存，新世界無需部署舊版合約。
+腳本會建置或沿用整個大陸共用的[無主之地合約](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md)。打開[無主之地](http://127.0.0.1:5173/vara)，確認能看到 12 個創世中心。遊客無需登入即可瀏覽。舊版 Aurora 和 Solara 的產權與庫存獨立保存，新世界無需部署舊版合約。
 
 ### 3. 領取開發幣並登入
 
@@ -77,7 +78,7 @@ npm run vara:fund -- YOUR_PUBLIC_ADDRESS
 
 ### 先探索，再決定是否購地
 
-**發現可售地，獲得的是限時優先購買權。購地成功後才取得產權。** 公共地始終向所有人開放。下表僅列出[本機開發合約](blockchain/vara/contracts/genesis/README.md)的參數，網路費另計。
+**發現可售地，獲得的是限時優先購買權。購地成功後才取得產權。** 公共地始終向所有人開放。下表僅列出[本機開發合約](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md)的參數，網路費另計。
 
 | 操作 | 本機開發鏈規則 |
 | --- | --- |
@@ -97,9 +98,9 @@ npm run vara:fund -- YOUR_PUBLIC_ADDRESS
 
 ### 自訂設計 · 離線原型
 
-執行 `npm run experiments:blueprint` 體驗[藍圖原型](docs/experiments/infrastructure/blueprint.md)。範例用 214 位元組記錄一個房間和兩張同款桌子，再用 18 個長方體還原場景。該實驗獨立於遊戲執行。
+執行 `npm run experiments:blueprint` 體驗[藍圖原型](https://github.com/BuildAIWorld/docs/blob/main/experiments/infrastructure/blueprint.md)。範例用 214 位元組記錄一個房間和兩張同款桌子，再用 18 個長方體還原場景。該實驗獨立於遊戲執行。
 
-[規劃中的功能](docs/notes/feature-outlook.md#規劃中的功能)
+[規劃中的功能](https://github.com/BuildAIWorld/docs/blob/main/notes/feature-outlook.md#規劃中的功能)
 
 ## 開發指南
 
@@ -113,11 +114,11 @@ npm run vara:fund -- YOUR_PUBLIC_ADDRESS
 | `npm run vara:genesis:test` | 在執行中的本機鏈上使用獨立實例測試探索、購地與採集 |
 | `npm run build` 後執行 `npm start` | 在[連接埠 3001](http://127.0.0.1:3001/) 提供建置後的應用程式與 API |
 
-透過 [API 健康檢查](http://127.0.0.1:3001/api/health)確認後端可用，透過 [Vara 狀態](http://127.0.0.1:3001/api/networks/vara)查看目前連接的鏈。公共測試網和主網目前僅支援網路檢查和地圖導航。RPC 設定和本機合約測試步驟見[網路設定指南](docs/development/blockchain/vara/vara.md)和[環境變數範例](.env.example)。
+透過 [API 健康檢查](http://127.0.0.1:3001/api/health)確認後端可用，透過 [Vara 狀態](http://127.0.0.1:3001/api/networks/vara)查看目前連接的鏈。公共測試網和主網目前僅支援網路檢查和地圖導航。RPC 設定和本機合約測試步驟見[網路設定指南](https://github.com/BuildAIWorld/docs/blob/main/development/blockchain/vara/vara.md)和[環境變數範例](.env.example)。
 
 [世界議事廳](council/README.md)規劃為公開查詢與專案治理的獨立靜態網站，目前僅有文件。
 
-[React 與 Babylon.js 用戶端](web)連接 [Fastify API](world-node/src/api) 和 [Vara SDK 與合約](blockchain/vara)。[協議型別](packages/protocol)和[遊戲規則](packages/game-core)分別放在獨立的共用套件中。[世界節點](world-node)負責玩家端儲存。更多細節見[架構指南](docs/architecture/overview.md)和[設計文件](docs/requirements/README.md)（中文）。
+[React 與 Babylon.js 用戶端](web)連接 [Fastify API](world-node/src/api) 和 [Vara SDK 與合約](https://github.com/BuildAIWorld/blockchain/tree/main/vara)。[協議型別](packages/protocol)和[遊戲規則](packages/game-core)分別放在獨立的共用套件中。[世界節點](world-node)負責玩家端儲存。更多細節見[架構指南](https://github.com/BuildAIWorld/docs/blob/main/architecture/overview.md)和[設計文件](https://github.com/BuildAIWorld/docs/blob/main/requirements/README.md)（中文）。
 
 ## 致謝
 

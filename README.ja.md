@@ -2,7 +2,7 @@
   <img src="assets/system/static/logo.svg" width="78" align="middle" alt="" /><img src="assets/system/static/wordmark.svg" width="222" align="middle" alt="My AI World" />
 </h1>
 
-![森の村と火山の麓の村を結ぶ小さな木の橋。左上には雪国、右下には南国の海岸が見える。](docs/assets/myaiworld-banner.jpg)
+![森の村と火山の麓の村を結ぶ小さな木の橋。左上には雪国、右下には南国の海岸が見える。](https://github.com/BuildAIWorld/docs/raw/main/assets/myaiworld-banner.jpg)
 
 <p align="center"><em>Let AI build the World on Blockchain.</em></p>
 
@@ -31,9 +31,10 @@
 
 ### 1. ローカルでワールドを起動する
 
+親ワークスペースで実行します。両方の非公開リポジトリへの SSH 読み取り権限が必要です。
+
 ```sh
-git clone https://github.com/devilyouwei/my-ai-world.git
-cd my-ai-world
+node scripts/checkout.mjs
 npm ci
 npm run dev
 ```
@@ -51,7 +52,7 @@ rustup target add wasm32v1-none
 npm run vara:genesis
 ```
 
-大陸全体で使う[未領有地のコントラクト](blockchain/vara/contracts/genesis/README.md)をビルドし、同じものがあれば再利用します。[未領有地](http://127.0.0.1:5173/vara)を開き、12 か所の創世拠点を確認してください。ゲストでも閲覧できます。旧版の Aurora と Solara の所有権や所持品は別に管理され、新しいワールドに旧版のコントラクトは不要です。
+大陸全体で使う[未領有地のコントラクト](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md)をビルドし、同じものがあれば再利用します。[未領有地](http://127.0.0.1:5173/vara)を開き、12 か所の創世拠点を確認してください。ゲストでも閲覧できます。旧版の Aurora と Solara の所有権や所持品は別に管理され、新しいワールドに旧版のコントラクトは不要です。
 
 ### 3. 開発用の通貨を受け取ってログインする
 
@@ -77,7 +78,7 @@ npm run vara:fund -- YOUR_PUBLIC_ADDRESS
 
 ### 探索してから購入を決める
 
-**売地を発見すると、一定期間その土地を優先的に購入できます。所有権を得るには別途購入が必要です。** 公共用地は誰でも利用できます。以下は[ローカル開発用コントラクト](blockchain/vara/contracts/genesis/README.md)の設定です。ネットワーク手数料は別途かかります。
+**売地を発見すると、一定期間その土地を優先的に購入できます。所有権を得るには別途購入が必要です。** 公共用地は誰でも利用できます。以下は[ローカル開発用コントラクト](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md)の設定です。ネットワーク手数料は別途かかります。
 
 | 操作 | ローカル開発チェーンのルール |
 | --- | --- |
@@ -97,9 +98,9 @@ npm run vara:fund -- YOUR_PUBLIC_ADDRESS
 
 ### オリジナルの設計 · オフライン試作版
 
-`npm run experiments:blueprint` で[設計図の試作版](docs/experiments/infrastructure/blueprint.md)を試せます。同じデザインのテーブルを 2 台置いた部屋を 214 バイトに符号化し、18 個の直方体で再現します。ゲームとは独立して動作します。
+`npm run experiments:blueprint` で[設計図の試作版](https://github.com/BuildAIWorld/docs/blob/main/experiments/infrastructure/blueprint.md)を試せます。同じデザインのテーブルを 2 台置いた部屋を 214 バイトに符号化し、18 個の直方体で再現します。ゲームとは独立して動作します。
 
-[今後の予定](docs/notes/feature-outlook.md#今後の予定)
+[今後の予定](https://github.com/BuildAIWorld/docs/blob/main/notes/feature-outlook.md#今後の予定)
 
 ## 開発ガイド
 
@@ -113,11 +114,11 @@ npm run vara:fund -- YOUR_PUBLIC_ADDRESS
 | `npm run vara:genesis:test` | 起動中のローカルチェーンに独立したインスタンスを作成し、探索・購入・採取をテスト |
 | `npm run build` の後に `npm start` | ビルド済みのアプリと API を[ポート 3001](http://127.0.0.1:3001/) で提供 |
 
-[API のヘルスチェック](http://127.0.0.1:3001/api/health)でバックエンドの稼働状況を、[Vara のステータス](http://127.0.0.1:3001/api/networks/vara)で接続先チェーンを確認できます。公開テストネットとメインネットではネットワークの確認とマップの移動のみ可能です。RPC の設定とローカルでのコントラクトテストについては、[ネットワーク設定ガイド](docs/development/blockchain/vara/vara.md)と[環境変数の設定例](.env.example)をご覧ください。
+[API のヘルスチェック](http://127.0.0.1:3001/api/health)でバックエンドの稼働状況を、[Vara のステータス](http://127.0.0.1:3001/api/networks/vara)で接続先チェーンを確認できます。公開テストネットとメインネットではネットワークの確認とマップの移動のみ可能です。RPC の設定とローカルでのコントラクトテストについては、[ネットワーク設定ガイド](https://github.com/BuildAIWorld/docs/blob/main/development/blockchain/vara/vara.md)と[環境変数の設定例](.env.example)をご覧ください。
 
 [Council](council/README.md) はプロジェクトの状況を公開し、運営権限を管理する独立した静的サイトとして計画中です。現在はドキュメントのみです。
 
-[React と Babylon.js のクライアント](web)は [Fastify API](world-node/src/api) と [Vara SDK およびコントラクト](blockchain/vara)に接続します。[プロトコルの型定義](packages/protocol)と[ゲームのルール](packages/game-core)は別々の共有パッケージにまとめています。[ワールドノード](world-node)はプレイヤー側のデータ保存を担当します。[アーキテクチャガイド](docs/architecture/overview.md)と[設計資料](docs/requirements/README.md)は中国語です。
+[React と Babylon.js のクライアント](web)は [Fastify API](world-node/src/api) と [Vara SDK およびコントラクト](https://github.com/BuildAIWorld/blockchain/tree/main/vara)に接続します。[プロトコルの型定義](packages/protocol)と[ゲームのルール](packages/game-core)は別々の共有パッケージにまとめています。[ワールドノード](world-node)はプレイヤー側のデータ保存を担当します。[アーキテクチャガイド](https://github.com/BuildAIWorld/docs/blob/main/architecture/overview.md)と[設計資料](https://github.com/BuildAIWorld/docs/blob/main/requirements/README.md)は中国語です。
 
 ## 謝辞
 

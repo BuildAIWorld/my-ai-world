@@ -5,10 +5,19 @@ import { posix as path } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const files = execFileSync('git', ['ls-files', '-co', '--exclude-standard', '-z'], {
-  cwd: root,
-  encoding: 'utf8',
-}).split('\0')
+function projectFiles(dir) {
+  return execFileSync('git', ['ls-files', '-co', '--exclude-standard', '-z'], {
+    cwd: path.join(root, dir),
+    encoding: 'utf8',
+  })
+    .split('\0')
+    .filter(Boolean)
+    .map((file) => path.join(dir, file))
+}
+const files = projectFiles('.')
+for (const repo of ['docs', 'blockchain']) {
+  if (existsSync(path.join(root, repo, '.git'))) files.push(...projectFiles(repo))
+}
 const dirs = new Set(['.'])
 const guides = new Set()
 for (const file of files) {

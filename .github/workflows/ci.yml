@@ -1,15 +1,51 @@
-name: CI
+name: Integration
 on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  check:
+  workspace:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: node --test scripts/check-directories.test.mjs
+      - run: node scripts/check-directories.mjs
+  check:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: pins
+        run: |
+          for repo in docs blockchain; do
+            ref=$(jq -er --arg repo "$repo" '.[$repo] | select(test("^[0-9a-f]{40}$"))' repositories.json)
+            echo "$repo=$ref" >> "$GITHUB_OUTPUT"
+          done
+      - uses: actions/checkout@v7
+        with:
+          repository: BuildAIWorld/docs
+          path: docs
+          ref: ${{ steps.pins.outputs.docs }}
+          token: ${{ secrets.BUILDAIWORLD_READ_TOKEN }}
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: BuildAIWorld/blockchain
+          path: blockchain
+          ref: ${{ steps.pins.outputs.blockchain }}
+          token: ${{ secrets.BUILDAIWORLD_READ_TOKEN }}
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: node scripts/check-directories.mjs
       - run: npm run check
