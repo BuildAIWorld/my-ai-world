@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="frontend/public/logo.svg" width="78" align="middle" alt="" /><img src="frontend/public/wordmark.svg" width="222" align="middle" alt="My AI World" />
+  <img src="assets/system/static/logo.svg" width="78" align="middle" alt="" /><img src="assets/system/static/wordmark.svg" width="222" align="middle" alt="My AI World" />
 </h1>
 
 ![森林村莊與火山村莊隔河相望，木橋連接兩岸。左上角是雪地，右下角是熱帶海岸。](docs/assets/myaiworld-banner.jpg)

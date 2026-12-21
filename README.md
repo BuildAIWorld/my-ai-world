@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="frontend/public/logo.svg" width="78" align="middle" alt="" /><img src="frontend/public/wordmark.svg" width="222" align="middle" alt="My AI World" />
+  <img src="assets/system/static/logo.svg" width="78" align="middle" alt="" /><img src="assets/system/static/wordmark.svg" width="222" align="middle" alt="My AI World" />
 </h1>
 
 ![A short wooden bridge crosses a narrow river between forest and volcano villages. Snowy and tropical shores peek into opposite corners.](docs/assets/myaiworld-banner.jpg)
@@ -120,6 +120,19 @@ AI inference tokens measure the work of generating a design. Players will pay fo
 On Vara, the native token will pay for passports, exploration, and network fees. The design calls for burning the entire **0.01 VARA** fee for each newly revealed plot. A country’s passport revenue, government land sales, and taxes will go to its treasury.
 
 ## Developer guide
+
+Read [AGENTS.md](AGENTS.md) and the target directory README before editing. The root coordinates workspaces, build commands and project documentation.
+
+| Directory | Responsibility |
+| --- | --- |
+| [assets](assets/README.md) | Developer-maintained game assets and separate directories for future organization submissions |
+| [packages](packages/README.md) | [Offline game algorithms](packages/game-core/README.md) and [shared protocols](packages/protocol/README.md) |
+| [blockchain](blockchain/README.md) | Chain adapters, transaction submission, authoritative validation and settlement |
+| [frontend](frontend/README.md) | User interaction, rendering and application coordination |
+| [backend](backend/README.md) | API, sessions and service integration |
+| [world-node](world-node/README.md) | Local originals and authorized caches |
+| [scripts](scripts/README.md) · [CI](.github/README.md) | Workspace tooling and automation |
+| [docs](docs/README.md) | Requirements, designs, status and experiments |
 
 | Command | Purpose |
 | --- | --- |

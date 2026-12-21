@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="frontend/public/logo.svg" width="78" align="middle" alt="" /><img src="frontend/public/wordmark.svg" width="222" align="middle" alt="My AI World" />
+  <img src="assets/system/static/logo.svg" width="78" align="middle" alt="" /><img src="assets/system/static/wordmark.svg" width="222" align="middle" alt="My AI World" />
 </h1>
 
 ![森林村庄与火山村庄隔河相望，木桥连接两岸。左上角是雪地，右下角是热带海岸。](docs/assets/myaiworld-banner.jpg)
@@ -120,6 +120,19 @@ AI 生成设计所消耗的推理 Token 用于核算成本。玩家用国家货�
 在 Vara 大陆，护照费、探索费和网络费将用原生代币支付。按设计，每成功揭晓一格收取的 **0.01 VARA** 探索费将全额销毁。各国的护照收入、政府售地收入和税收全部进入本国国库。
 
 ## 开发指南
+
+开发前先读 [AGENTS.md](AGENTS.md) 与目标目录的 README。根目录负责工作区编排、构建入口和项目导航。
+
+| 目录 | 职责 |
+| --- | --- |
+| [assets](assets/README.md) | 开发团队维护的系统素材与玩家组织投稿预留区。个人作品不入库 |
+| [packages](packages/README.md) | [离线游戏算法](packages/game-core/README.md)与[共享协议](packages/protocol/README.md) |
+| [blockchain](blockchain/README.md) | 链适配、交易、权威校验、记录与结算 |
+| [frontend](frontend/README.md) | 交互、渲染和客户端流程 |
+| [backend](backend/README.md) | API、会话和服务集成 |
+| [world-node](world-node/README.md) | 本地原件和授权缓存 |
+| [scripts](scripts/README.md) · [CI](.github/README.md) | 工程工具和自动化检查 |
+| [docs](docs/README.md) | 需求、技术设计、实现进度和历史实验 |
 
 | 命令 | 用途 |
 | --- | --- |

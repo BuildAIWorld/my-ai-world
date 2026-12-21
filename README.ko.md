@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="frontend/public/logo.svg" width="78" align="middle" alt="" /><img src="frontend/public/wordmark.svg" width="222" align="middle" alt="My AI World" />
+  <img src="assets/system/static/logo.svg" width="78" align="middle" alt="" /><img src="assets/system/static/wordmark.svg" width="222" align="middle" alt="My AI World" />
 </h1>
 
 ![숲속 마을과 화산 마을 사이로 흐르는 강에 짧은 나무다리가 놓여 있다. 왼쪽 위에는 설원, 오른쪽 아래에는 열대 해안이 보인다.](docs/assets/myaiworld-banner.jpg)

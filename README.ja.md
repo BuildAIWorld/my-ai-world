@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="frontend/public/logo.svg" width="78" align="middle" alt="" /><img src="frontend/public/wordmark.svg" width="222" align="middle" alt="My AI World" />
+  <img src="assets/system/static/logo.svg" width="78" align="middle" alt="" /><img src="assets/system/static/wordmark.svg" width="222" align="middle" alt="My AI World" />
 </h1>
 
 ![森の村と火山の麓の村を結ぶ小さな木の橋。左上には雪国、右下には南国の海岸が見える。](docs/assets/myaiworld-banner.jpg)
