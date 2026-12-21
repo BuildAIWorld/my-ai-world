@@ -97,31 +97,13 @@ Choose **Enter plot** on a revealed plot. Switch between the overview and third-
 
 ### Custom designs · offline prototype
 
-Run `node docs/notes/blueprint-demo.mjs` to try the [blueprint prototype](docs/notes/blueprints.md). It encodes a room with two instances of the same table design in 214 bytes and reconstructs it from 18 boxes. This experiment runs outside the game.
+Run `npm run experiments:blueprint` to try the [blueprint prototype](docs/experiments/infrastructure/blueprint.md). It encodes a room with two instances of the same table design in 214 bytes and reconstructs it from 18 boxes. This experiment runs outside the game.
 
-## Planned features
-
-### From settlements to countries
-
-- **[Founding a country](docs/requirements/founding.md).** Residents will be able to sign a charter together. Founding a country changes jurisdiction while preserving existing titles and resource limits. The requirements for founding are still under review.
-- **[Passports and citizenship](docs/requirements/world-passport.md).** Each country will issue its own passports and currency and manage its treasury. A passport will let you represent a country in territorial expansion. Independent exploration will remain open to everyone.
-- **[Governance](docs/requirements/fiscal-governance.md).** In democratic countries, eligible citizens will vote on taxes and presidential pay. Voting will require a stake and a valid passport held for a minimum period. Thresholds are still under review.
-- **[A persistent world](docs/requirements/continent.md).** The goal is a world that never resets, with verifiable terrain and resource limits fixed at genesis. Public gameplay and additional continents such as Ethereum and BSC are still ahead.
-
-### Building and trade
-
-- **[AI construction](docs/requirements/phase-b-building.md).** Describe a house, room, or piece of furniture. Preview the blueprint across adjoining plots, check material costs, and sign to build. Reusable designs can be shared through [player-run nodes](docs/notes/neighborhood.md).
-- **[Trade and ownership](docs/requirements/phase-a-world.md).** Sell resources and finished goods. Permanent structures transfer with the land. Movable items retain their own ownership records.
-
-### [The player economy](docs/requirements/economy.md)
-
-AI inference tokens measure the work of generating a design. Players will pay for AI services, construction, and goods in national currencies, without buying separate AI credits. For example, you could design a table, build it with wood you gathered, and sell it to fund another project.
-
-On Vara, the native token will pay for passports, exploration, and network fees. The design calls for burning the entire **0.01 VARA** fee for each newly revealed plot. A country’s passport revenue, government land sales, and taxes will go to its treasury.
+[Planned features](docs/notes/feature-outlook.md#planned-features)
 
 ## Developer guide
 
-Read [AGENTS.md](AGENTS.md) and the target directory README before editing. The root coordinates workspaces, build commands and project documentation.
+Read [AGENTS.md](AGENTS.md) and the README covering the target module before editing. Small subdirectories may use their parent guide. The root coordinates workspaces, build commands and project documentation.
 
 | Directory | Responsibility |
 | --- | --- |
@@ -129,10 +111,12 @@ Read [AGENTS.md](AGENTS.md) and the target directory README before editing. The 
 | [packages](packages/README.md) | [Offline game algorithms](packages/game-core/README.md) and [shared protocols](packages/protocol/README.md) |
 | [blockchain](blockchain/README.md) | Chain adapters, transaction submission, authoritative validation and settlement |
 | [frontend](frontend/README.md) | User interaction, rendering and application coordination |
+| [council](council/README.md) | Council, a planned static site for public suggestions and role-based project governance. Both sections are open to visitors. Documentation only |
 | [backend](backend/README.md) | API, sessions and service integration |
 | [world-node](world-node/README.md) | Local originals and authorized caches |
+| [experiments](experiments/README.md) · `npm run experiments:world` | Offline simulations and prototypes with independent tests and builds |
 | [scripts](scripts/README.md) · [CI](.github/README.md) | Workspace tooling and automation |
-| [docs](docs/README.md) | Requirements, designs, status and experiments |
+| [docs](docs/README.md) | Requirements, designs, progress, completed work, changes and notes |
 
 | Command | Purpose |
 | --- | --- |
@@ -143,9 +127,9 @@ Read [AGENTS.md](AGENTS.md) and the target directory README before editing. The 
 | `npm run vara:genesis:test` | Test exploration, purchases, and gathering on an isolated instance on a running local chain |
 | `npm run build` then `npm start` | Serve the built app and API on [port 3001](http://127.0.0.1:3001/) |
 
-Use [API health](http://127.0.0.1:3001/api/health) to check the backend and [Vara status](http://127.0.0.1:3001/api/networks/vara) to inspect the connected chain. Public testnet and mainnet support network checks and navigation only. See the [network setup guide](docs/development/vara.md) and [environment example](.env.example) for RPC settings and local contract tests.
+Use [API health](http://127.0.0.1:3001/api/health) to check the backend and [Vara status](http://127.0.0.1:3001/api/networks/vara) to inspect the connected chain. Public testnet and mainnet support network checks and navigation only. See the [network setup guide](docs/development/blockchain/vara/vara.md) and [environment example](.env.example) for RPC settings and local contract tests.
 
-The [React and Babylon.js client](frontend) connects to the [Fastify API](backend) and [Vara SDK and contracts](blockchain/vara). Shared [protocol types](packages/protocol) and [game rules](packages/game-core) live in separate packages. The [world node](world-node) handles player-side storage. Start with the [documentation index](docs/README.md). The [architecture guide](docs/development/architecture.md) and [design documents](docs/requirements/README.md) are in Chinese.
+The [React and Babylon.js client](frontend) connects to the [Fastify API](backend) and [Vara SDK and contracts](blockchain/vara). Shared [protocol types](packages/protocol) and [game rules](packages/game-core) live in separate packages. The [world node](world-node) handles player-side storage. Start with the [documentation index](docs/README.md). The [architecture guide](docs/architecture/overview.md) and [design documents](docs/requirements/README.md) are in Chinese.
 
 ## Acknowledgments
 

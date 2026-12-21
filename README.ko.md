@@ -97,32 +97,15 @@ npm run vara:fund -- YOUR_PUBLIC_ADDRESS
 
 ### 맞춤 설계 · 오프라인 프로토타입
 
-`node docs/notes/blueprint-demo.mjs`를 실행해 [설계도 프로토타입](docs/notes/blueprints.md)을 사용해 보세요. 같은 디자인의 탁자 두 개가 놓인 방을 214바이트로 인코딩하고 직육면체 18개로 복원합니다. 게임과 별도로 실행되는 실험입니다.
+`npm run experiments:blueprint`를 실행해 [설계도 프로토타입](docs/experiments/infrastructure/blueprint.md)을 사용해 보세요. 같은 디자인의 탁자 두 개가 놓인 방을 214바이트로 인코딩하고 직육면체 18개로 복원합니다. 게임과 별도로 실행되는 실험입니다.
 
-## 계획 중인 기능
-
-### 정착지에서 국가로
-
-- **[건국](docs/requirements/founding.md)**. 주민들이 헌장에 공동 서명해 나라를 세울 수 있도록 할 계획입니다. 관할권이 바뀌어도 기존 소유권과 자원 상한은 유지됩니다. 구체적인 건국 요건은 논의 중입니다.
-- **[여권과 시민권](docs/requirements/world-passport.md)**. 각 나라는 독자적인 여권과 화폐를 발행하고 국고를 관리합니다. 여권 소지자는 국가를 대표해 영토를 넓힐 수 있습니다. 개인 탐험은 누구에게나 열려 있습니다.
-- **[거버넌스](docs/requirements/fiscal-governance.md)**. 민주 국가에서는 자격을 갖춘 시민이 세금과 대통령 보수에 투표합니다. 투표하려면 토큰을 스테이킹하고 유효한 자국 여권을 일정 기간 보유해야 합니다. 구체적인 기준은 논의 중입니다.
-- **[지속되는 세계](docs/requirements/continent.md)**. 정식 버전에서는 월드를 초기화하지 않고 창세 시점에 지형과 자원 상한을 확정해 검증할 수 있도록 할 계획입니다. 공개 네트워크 플레이와 Ethereum, BSC 등 신규 대륙은 아직 개방되지 않았습니다.
-
-### 건축과 거래
-
-- **[AI 건축 지원](docs/requirements/phase-b-building.md)**. 집이나 방, 가구를 말로 설명하고 인접한 땅에 걸쳐 설계도를 미리 봅니다. 재료비를 확인하고 서명해 건축을 시작합니다. [플레이어가 운영하는 노드](docs/notes/neighborhood.md)를 통해 재사용할 수 있는 설계도를 공유합니다.
-- **[거래와 소유권 이전](docs/requirements/phase-a-world.md)**. 자원과 완제품을 판매합니다. 고정 건물은 땅과 함께 양도하며 이동 가능한 물품의 소유권은 개별적으로 기록합니다.
-
-### [플레이어 경제](docs/requirements/economy.md)
-
-설계도 생성에 쓰이는 AI 추론 토큰은 비용을 계산하는 데 사용합니다. 플레이어는 별도 AI 포인트를 구매할 필요 없이 국가 화폐로 AI 서비스, 건축, 상품 대금을 결제합니다. 예를 들어 탁자를 설계하고 직접 모은 목재로 만들어 판매한 뒤 그 수익으로 다음 작품을 만들 수 있습니다.
-
-Vara에서는 여권 발급비, 탐험 비용, 네트워크 수수료를 기본 토큰으로 지불합니다. 새 땅을 발견할 때 칸당 부과되는 **0.01 VARA**의 탐험 비용은 전액 소각할 계획입니다. 여권 발급 수입, 국유지 매각 대금, 세금은 모두 해당 국가의 국고에 귀속됩니다.
+[계획 중인 기능](docs/notes/feature-outlook.md#계획-중인-기능)
 
 ## 개발자 가이드
 
 | 명령어 | 용도 |
 | --- | --- |
+| [experiments](experiments/README.md) · `npm run experiments:world` | 시뮬레이션과 프로토타입의 독립 실행, 테스트 및 빌드 |
 | `npm test` | 노드 없이 오프라인 테스트 실행 |
 | `npm run check` | 타입 검사, 빌드 및 오프라인 테스트 실행 |
 | `npm run vara:node` | 앱을 다시 시작해도 로컬 노드를 계속 실행 |
@@ -130,9 +113,11 @@ Vara에서는 여권 발급비, 탐험 비용, 네트워크 수수료를 기본 
 | `npm run vara:genesis:test` | 실행 중인 로컬 체인에서 별도 인스턴스로 탐험, 구매, 채집 테스트 |
 | `npm run build` 후 `npm start` | [3001번 포트](http://127.0.0.1:3001/)에서 빌드된 앱과 API 제공 |
 
-[API 상태 확인](http://127.0.0.1:3001/api/health)으로 백엔드가 작동하는지 확인하고 [Vara 상태](http://127.0.0.1:3001/api/networks/vara)에서 연결된 체인 정보를 확인하세요. 공개 테스트넷과 메인넷은 현재 네트워크 확인과 지도 탐색만 지원합니다. RPC 설정과 로컬 컨트랙트 테스트 방법은 [네트워크 설정 가이드](docs/development/vara.md)와 [환경 변수 예시](.env.example)를 참고하세요.
+[API 상태 확인](http://127.0.0.1:3001/api/health)으로 백엔드가 작동하는지 확인하고 [Vara 상태](http://127.0.0.1:3001/api/networks/vara)에서 연결된 체인 정보를 확인하세요. 공개 테스트넷과 메인넷은 현재 네트워크 확인과 지도 탐색만 지원합니다. RPC 설정과 로컬 컨트랙트 테스트 방법은 [네트워크 설정 가이드](docs/development/blockchain/vara/vara.md)와 [환경 변수 예시](.env.example)를 참고하세요.
 
-[React와 Babylon.js 기반 클라이언트](frontend)는 [Fastify API](backend) 및 [Vara SDK와 컨트랙트](blockchain/vara)에 연결됩니다. [프로토콜 타입](packages/protocol)과 [게임 규칙](packages/game-core)은 별도의 공유 패키지에서 관리합니다. [월드 노드](world-node)는 플레이어 측 데이터 저장을 담당합니다. [아키텍처 가이드](docs/development/architecture.md)와 [설계 문서](docs/requirements/README.md)는 중국어로 작성되어 있습니다.
+[Council](council/README.md)은 프로젝트 현황과 운영 권한을 확인하는 독립 정적 사이트로 기획 중입니다. 현재는 문서만 있습니다.
+
+[React와 Babylon.js 기반 클라이언트](frontend)는 [Fastify API](backend) 및 [Vara SDK와 컨트랙트](blockchain/vara)에 연결됩니다. [프로토콜 타입](packages/protocol)과 [게임 규칙](packages/game-core)은 별도의 공유 패키지에서 관리합니다. [월드 노드](world-node)는 플레이어 측 데이터 저장을 담당합니다. [아키텍처 가이드](docs/architecture/overview.md)와 [설계 문서](docs/requirements/README.md)는 중국어로 작성되어 있습니다.
 
 ## 감사의 말
 

@@ -97,31 +97,13 @@ npm run vara:fund -- YOUR_PUBLIC_ADDRESS
 
 ### 自定义设计 · 离线原型
 
-运行 `node docs/notes/blueprint-demo.mjs` 体验[蓝图原型](docs/notes/blueprints.md)。示例用 214 字节记录一个房间和两张同款桌子，再用 18 个长方体还原场景。该实验独立于游戏运行。
+运行 `npm run experiments:blueprint` 体验[蓝图原型](docs/experiments/infrastructure/blueprint.md)。示例用 214 字节记录一个房间和两张同款桌子，再用 18 个长方体还原场景。该实验独立于游戏运行。
 
-## 计划功能
-
-### 从聚落到国家
-
-- **[共同建国](docs/requirements/founding.md)**。居民可以联署建国章程。建国改变行政管辖，原有产权和资源上限保持不变。具体成立条件仍在讨论。
-- **[护照与公民身份](docs/requirements/world-passport.md)**。各国将发行自己的护照和货币，管理独立国库。持照者可代表国家拓疆，普通探索仍对所有人开放。
-- **[社会治理](docs/requirements/fiscal-governance.md)**。民主国家的合格公民可投票决定税收和总统薪酬。投票需要质押，并持有本国有效护照达到规定时长。具体门槛待定。
-- **[持续演进的世界](docs/requirements/continent.md)**。正式世界计划永久保留进度，创世时锁定可验证的地貌和资源上限。公共网络玩法及 Ethereum、BSC 等新大陆尚未开放。
-
-### 建造与交易
-
-- **[AI 辅助建造](docs/requirements/phase-b-building.md)**。用自然语言描述房屋、房间或家具，在相邻地块上预览蓝图，核对材料成本后签名建造。可通过[玩家运行的世界节点](docs/notes/neighborhood.md)分享可复用的设计。
-- **[资产交易与产权转移](docs/requirements/phase-a-world.md)**。玩家可以出售资源和成品。固定建筑随土地一并交付，可移动物品独立记录产权。
-
-### [玩家经济](docs/requirements/economy.md)
-
-AI 生成设计所消耗的推理 Token 用于核算成本。玩家用国家货币支付 AI 服务、建造和商品费用，无需另购 AI 点数。例如，你可以设计一张桌子，用采集的木材制作，卖出后用所得资助下一次创作。
-
-在 Vara 大陆，护照费、探索费和网络费将用原生代币支付。按设计，每成功揭晓一格收取的 **0.01 VARA** 探索费将全额销毁。各国的护照收入、政府售地收入和税收全部进入本国国库。
+[计划功能](docs/notes/feature-outlook.md#计划功能)
 
 ## 开发指南
 
-开发前先读 [AGENTS.md](AGENTS.md) 与目标目录的 README。根目录负责工作区编排、构建入口和项目导航。
+开发前先读 [AGENTS.md](AGENTS.md) 与负责该模块的 README。小目录可由上级 README 统一说明。根目录负责工作区编排、构建入口和项目导航。
 
 | 目录 | 职责 |
 | --- | --- |
@@ -129,8 +111,10 @@ AI 生成设计所消耗的推理 Token 用于核算成本。玩家用国家货�
 | [packages](packages/README.md) | [离线游戏算法](packages/game-core/README.md)与[共享协议](packages/protocol/README.md) |
 | [blockchain](blockchain/README.md) | 链适配、交易、权威校验、记录与结算 |
 | [frontend](frontend/README.md) | 交互、渲染和客户端流程 |
+| [council](council/README.md) | 世界议事厅，公众签名建议与项目按岗治理。两厅公开，尚未开发 |
 | [backend](backend/README.md) | API、会话和服务集成 |
 | [world-node](world-node/README.md) | 本地原件和授权缓存 |
+| [experiments](experiments/README.md) · `npm run experiments:world` | 独立运行、测试和构建的模拟实验与原型 |
 | [scripts](scripts/README.md) · [CI](.github/README.md) | 工程工具和自动化检查 |
 | [docs](docs/README.md) | 需求、技术设计、实现进度和历史实验 |
 
@@ -143,9 +127,9 @@ AI 生成设计所消耗的推理 Token 用于核算成本。玩家用国家货�
 | `npm run vara:genesis:test` | 在运行中的本地链上使用独立实例测试探索、购地与采集 |
 | `npm run build` 后运行 `npm start` | 在[端口 3001](http://127.0.0.1:3001/) 提供构建后的应用和 API |
 
-通过 [API 健康检查](http://127.0.0.1:3001/api/health)确认后端可用，通过 [Vara 状态](http://127.0.0.1:3001/api/networks/vara)查看当前连接的链。公共测试网和主网目前仅支持网络检查和地图导航。RPC 设置和本地合约测试步骤见[网络配置指南](docs/development/vara.md)和[环境变量示例](.env.example)。
+通过 [API 健康检查](http://127.0.0.1:3001/api/health)确认后端可用，通过 [Vara 状态](http://127.0.0.1:3001/api/networks/vara)查看当前连接的链。公共测试网和主网目前仅支持网络检查和地图导航。RPC 设置和本地合约测试步骤见[网络配置指南](docs/development/blockchain/vara/vara.md)和[环境变量示例](.env.example)。
 
-[React 与 Babylon.js 客户端](frontend)连接 [Fastify API](backend) 和 [Vara SDK 与合约](blockchain/vara)。[协议类型](packages/protocol)和[游戏规则](packages/game-core)分别放在独立的共享包中。[世界节点](world-node)负责玩家端存储。开发前先查[文档总导航](docs/README.md)。更多细节见[架构指南](docs/development/architecture.md)和[设计文档](docs/requirements/README.md)（中文）。
+[React 与 Babylon.js 客户端](frontend)连接 [Fastify API](backend) 和 [Vara SDK 与合约](blockchain/vara)。[协议类型](packages/protocol)和[游戏规则](packages/game-core)分别放在独立的共享包中。[世界节点](world-node)负责玩家端存储。开发前先查[文档总导航](docs/README.md)。更多细节见[架构指南](docs/architecture/overview.md)和[设计文档](docs/requirements/README.md)（中文）。
 
 ## 致谢
 

@@ -97,32 +97,15 @@ npm run vara:fund -- YOUR_PUBLIC_ADDRESS
 
 ### 自訂設計 · 離線原型
 
-執行 `node docs/notes/blueprint-demo.mjs` 體驗[藍圖原型](docs/notes/blueprints.md)。範例用 214 位元組記錄一個房間和兩張同款桌子，再用 18 個長方體還原場景。該實驗獨立於遊戲執行。
+執行 `npm run experiments:blueprint` 體驗[藍圖原型](docs/experiments/infrastructure/blueprint.md)。範例用 214 位元組記錄一個房間和兩張同款桌子，再用 18 個長方體還原場景。該實驗獨立於遊戲執行。
 
-## 規劃中的功能
-
-### 從聚落到國家
-
-- **[共同建國](docs/requirements/founding.md)**。居民可以聯署建國章程。建國改變行政管轄，原有產權和資源上限保持不變。具體成立條件仍在討論。
-- **[護照與公民身分](docs/requirements/world-passport.md)**。各國將發行自己的護照和貨幣，管理獨立國庫。持照者可代表國家拓疆，普通探索仍對所有人開放。
-- **[社會治理](docs/requirements/fiscal-governance.md)**。民主國家的合格公民可投票決定稅收和總統薪酬。投票需要質押，並持有本國有效護照達到規定時長。具體門檻待定。
-- **[持續演進的世界](docs/requirements/continent.md)**。正式世界計畫永久保留進度，創世時鎖定可驗證的地貌和資源上限。公共網路玩法及 Ethereum、BSC 等新大陸尚未開放。
-
-### 建造與交易
-
-- **[AI 輔助建造](docs/requirements/phase-b-building.md)**。用自然語言描述房屋、房間或家具，在相鄰地塊上預覽藍圖，核對材料成本後簽名建造。可透過[玩家執行的世界節點](docs/notes/neighborhood.md)分享可重複使用的設計。
-- **[資產交易與產權轉移](docs/requirements/phase-a-world.md)**。玩家可以出售資源和成品。固定建築隨土地一並交付，可移動物品獨立記錄產權。
-
-### [玩家經濟](docs/requirements/economy.md)
-
-AI 生成設計所消耗的推論 Token 用於核算成本。玩家用國家貨幣支付 AI 服務、建造和商品費用，無需另購 AI 點數。例如，你可以設計一張桌子，用採集的木材製作，賣出後用所得資助下一次創作。
-
-在 Vara 大陸，護照費、探索費和網路費將用原生代幣支付。按設計，每成功揭曉一格收取的 **0.01 VARA** 探索費將全額銷毀。各國的護照收入、政府售地收入和稅收全部進入本國國庫。
+[規劃中的功能](docs/notes/feature-outlook.md#規劃中的功能)
 
 ## 開發指南
 
 | 指令 | 用途 |
 | --- | --- |
+| [experiments](experiments/README.md) · `npm run experiments:world` | 獨立執行、測試和建置的模擬實驗與原型 |
 | `npm test` | 執行離線測試，無需啟動節點 |
 | `npm run check` | 檢查型別、建置專案並執行離線測試 |
 | `npm run vara:node` | 單獨啟動本機節點，重新啟動應用程式時保持節點執行 |
@@ -130,9 +113,11 @@ AI 生成設計所消耗的推論 Token 用於核算成本。玩家用國家貨�
 | `npm run vara:genesis:test` | 在執行中的本機鏈上使用獨立實例測試探索、購地與採集 |
 | `npm run build` 後執行 `npm start` | 在[連接埠 3001](http://127.0.0.1:3001/) 提供建置後的應用程式與 API |
 
-透過 [API 健康檢查](http://127.0.0.1:3001/api/health)確認後端可用，透過 [Vara 狀態](http://127.0.0.1:3001/api/networks/vara)查看目前連接的鏈。公共測試網和主網目前僅支援網路檢查和地圖導航。RPC 設定和本機合約測試步驟見[網路設定指南](docs/development/vara.md)和[環境變數範例](.env.example)。
+透過 [API 健康檢查](http://127.0.0.1:3001/api/health)確認後端可用，透過 [Vara 狀態](http://127.0.0.1:3001/api/networks/vara)查看目前連接的鏈。公共測試網和主網目前僅支援網路檢查和地圖導航。RPC 設定和本機合約測試步驟見[網路設定指南](docs/development/blockchain/vara/vara.md)和[環境變數範例](.env.example)。
 
-[React 與 Babylon.js 用戶端](frontend)連接 [Fastify API](backend) 和 [Vara SDK 與合約](blockchain/vara)。[協議型別](packages/protocol)和[遊戲規則](packages/game-core)分別放在獨立的共用套件中。[世界節點](world-node)負責玩家端儲存。更多細節見[架構指南](docs/development/architecture.md)和[設計文件](docs/requirements/README.md)（中文）。
+[世界議事廳](council/README.md)規劃為公開查詢與專案治理的獨立靜態網站，目前僅有文件。
+
+[React 與 Babylon.js 用戶端](frontend)連接 [Fastify API](backend) 和 [Vara SDK 與合約](blockchain/vara)。[協議型別](packages/protocol)和[遊戲規則](packages/game-core)分別放在獨立的共用套件中。[世界節點](world-node)負責玩家端儲存。更多細節見[架構指南](docs/architecture/overview.md)和[設計文件](docs/requirements/README.md)（中文）。
 
 ## 致謝
 

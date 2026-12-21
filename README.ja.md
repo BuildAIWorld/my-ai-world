@@ -97,32 +97,15 @@ npm run vara:fund -- YOUR_PUBLIC_ADDRESS
 
 ### オリジナルの設計 · オフライン試作版
 
-`node docs/notes/blueprint-demo.mjs` で[設計図の試作版](docs/notes/blueprints.md)を試せます。同じデザインのテーブルを 2 台置いた部屋を 214 バイトに符号化し、18 個の直方体で再現します。ゲームとは独立して動作します。
+`npm run experiments:blueprint` で[設計図の試作版](docs/experiments/infrastructure/blueprint.md)を試せます。同じデザインのテーブルを 2 台置いた部屋を 214 バイトに符号化し、18 個の直方体で再現します。ゲームとは独立して動作します。
 
-## 今後の予定
-
-### 集落から国家へ
-
-- **[建国](docs/requirements/founding.md)**。住民が共同で憲章に署名して国を建てる構想です。管轄が変わっても、既存の所有権や資源の上限は維持されます。建国の条件は検討中です。
-- **[パスポートと市民権](docs/requirements/world-passport.md)**。各国が独自のパスポートと通貨を発行し、国庫を管理します。パスポートがあれば国を代表して領土を広げられます。個人の探索は引き続き誰でも可能です。
-- **[ガバナンス](docs/requirements/fiscal-governance.md)**。民主制の国では、資格のある市民が税制や大統領の報酬について投票します。投票にはステーキングと自国の有効なパスポートの一定期間の保有が必要です。具体的な条件は検討中です。
-- **[永続する世界](docs/requirements/continent.md)**。正式版では世界をリセットせず、創世時に地形と資源の上限を固定し、検証可能にすることを目指します。公開ネットワークでのプレイや Ethereum、BSC などの新大陸は今後の予定です。
-
-### 建築と取引
-
-- **[AI 建築支援](docs/requirements/phase-b-building.md)**。家や部屋、家具を言葉で説明し、隣接する区画にまたがる設計図をプレビューします。材料費を確認して署名すると建築が始まります。[プレイヤーが運営するノード](docs/notes/neighborhood.md)で設計図を共有し、再利用できます。
-- **[取引と所有権の移転](docs/requirements/phase-a-world.md)**。資源や完成品を販売できます。固定された建物は土地と一緒に引き渡し、移動できる品物の所有権は個別に記録します。
-
-### [プレイヤーの経済活動](docs/requirements/economy.md)
-
-設計図の生成に使う AI の推論トークンはコストの計算に使います。プレイヤーは AI サービス、建築、商品に各国の通貨で支払うため、AI 専用のポイントを買う必要はありません。たとえばテーブルを設計し、集めた木材で作って販売すれば、売り上げを次の創作に使えます。
-
-Vara ではパスポート代、探索料、ネットワーク手数料をネイティブトークンで支払います。新たに発見した区画ごとに徴収する **0.01 VARA** の探索料は全額焼却する計画です。パスポートの発行収入、国有地の売却代金、税収はすべてその国の国庫に入ります。
+[今後の予定](docs/notes/feature-outlook.md#今後の予定)
 
 ## 開発ガイド
 
 | コマンド | 用途 |
 | --- | --- |
+| [experiments](experiments/README.md) · `npm run experiments:world` | シミュレーションと試作の独立した実行・テスト・ビルド |
 | `npm test` | ノードを起動せずにオフラインテストを実行 |
 | `npm run check` | 型チェック、ビルド、オフラインテストを実行 |
 | `npm run vara:node` | アプリを再起動してもローカルノードを稼働させ続ける |
@@ -130,9 +113,11 @@ Vara ではパスポート代、探索料、ネットワーク手数料をネイ
 | `npm run vara:genesis:test` | 起動中のローカルチェーンに独立したインスタンスを作成し、探索・購入・採取をテスト |
 | `npm run build` の後に `npm start` | ビルド済みのアプリと API を[ポート 3001](http://127.0.0.1:3001/) で提供 |
 
-[API のヘルスチェック](http://127.0.0.1:3001/api/health)でバックエンドの稼働状況を、[Vara のステータス](http://127.0.0.1:3001/api/networks/vara)で接続先チェーンを確認できます。公開テストネットとメインネットではネットワークの確認とマップの移動のみ可能です。RPC の設定とローカルでのコントラクトテストについては、[ネットワーク設定ガイド](docs/development/vara.md)と[環境変数の設定例](.env.example)をご覧ください。
+[API のヘルスチェック](http://127.0.0.1:3001/api/health)でバックエンドの稼働状況を、[Vara のステータス](http://127.0.0.1:3001/api/networks/vara)で接続先チェーンを確認できます。公開テストネットとメインネットではネットワークの確認とマップの移動のみ可能です。RPC の設定とローカルでのコントラクトテストについては、[ネットワーク設定ガイド](docs/development/blockchain/vara/vara.md)と[環境変数の設定例](.env.example)をご覧ください。
 
-[React と Babylon.js のクライアント](frontend)は [Fastify API](backend) と [Vara SDK およびコントラクト](blockchain/vara)に接続します。[プロトコルの型定義](packages/protocol)と[ゲームのルール](packages/game-core)は別々の共有パッケージにまとめています。[ワールドノード](world-node)はプレイヤー側のデータ保存を担当します。[アーキテクチャガイド](docs/development/architecture.md)と[設計資料](docs/requirements/README.md)は中国語です。
+[Council](council/README.md) はプロジェクトの状況を公開し、運営権限を管理する独立した静的サイトとして計画中です。現在はドキュメントのみです。
+
+[React と Babylon.js のクライアント](frontend)は [Fastify API](backend) と [Vara SDK およびコントラクト](blockchain/vara)に接続します。[プロトコルの型定義](packages/protocol)と[ゲームのルール](packages/game-core)は別々の共有パッケージにまとめています。[ワールドノード](world-node)はプレイヤー側のデータ保存を担当します。[アーキテクチャガイド](docs/architecture/overview.md)と[設計資料](docs/requirements/README.md)は中国語です。
 
 ## 謝辞
 
