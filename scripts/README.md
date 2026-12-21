@@ -10,7 +10,7 @@ Only `--clone` creates missing checkouts over SSH. Existing paths stay untouched
 
 ## Directory guides
 
-[check-directories.mjs](check-directories.mjs) reads tracked and unignored files in this repository. Add `--siblings` to include checked-out siblings listed in the manifest. Each top-level directory and every directory in docs needs a README.md. For smaller nested directories, the nearest guide may provide one entry per path, relative to that guide.
+[check-directories.mjs](check-directories.mjs) reads tracked and unignored files in this repository. Add `--siblings` to include checked-out siblings listed in the manifest. Each top-level project directory and every documentation directory in docs needs a README.md. The check exempts each repository's root `.github/` tree. Use `.github/AUTOMATION.md` for optional automation notes. The workspace check rejects a README directly inside its own `.github/` because GitHub would display it instead of the project overview. Older sibling revisions remain readable. For smaller nested directories, the nearest guide may provide one entry per path, relative to that guide.
 
 ```md
 - `helpers/` Pure formatting helpers with no network access.

@@ -31,6 +31,12 @@ const dirs = new Set(['.'])
 const guides = new Set()
 for (const file of files) {
   if (!file || !existsSync(location(file))) continue
+  if (/^\.github\/readme(?:\.[^/]*)?$/i.test(file)) {
+    console.error(file, 'shadows the project overview. Use .github/AUTOMATION.md.')
+    process.exitCode = 1
+  }
+  const [first, second] = file.split('/', 2)
+  if (first === '.github' || (siblings.has(first) && second === '.github')) continue
   if (path.basename(file) === 'README.md') guides.add(path.dirname(file))
   for (let dir = path.dirname(file); !dirs.has(dir); dir = path.dirname(dir)) dirs.add(dir)
 }

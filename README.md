@@ -28,13 +28,13 @@ npm run status -- experiments
 
 A successful status line shows the path, branch, commit, and `clean`. Install each project's dependencies in its own directory. Git is optional in the common parent.
 
-| Sibling | Purpose | Access |
-| --- | --- | --- |
-| [docs](https://github.com/BuildAIWorld/docs) | Shared requirements, designs, and verification records | Private |
-| [blockchain](https://github.com/BuildAIWorld/blockchain) | Vara programs, SDK, and chain tools | Private |
-| [packages](https://github.com/BuildAIWorld/packages) | Protocol and offline game calculations | Public |
-| [council](https://github.com/BuildAIWorld/council) | Governance interface specifications | Private |
-| [experiments](https://github.com/BuildAIWorld/experiments) | Reproducible simulations and demos | Private |
+| Sibling | Purpose |
+| --- | --- |
+| [docs](https://github.com/BuildAIWorld/docs) | Shared requirements, designs, and verification records |
+| [blockchain](https://github.com/BuildAIWorld/blockchain) | Vara programs, SDK, and chain tools |
+| [packages](https://github.com/BuildAIWorld/packages) | Protocol and offline game calculations |
+| [council](https://github.com/BuildAIWorld/council) | Governance interface specifications |
+| [experiments](https://github.com/BuildAIWorld/experiments) | Reproducible simulations and demos |
 
 ### Full workspace checks
 

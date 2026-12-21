@@ -44,6 +44,24 @@ test('a module can describe small subdirectories individually', (t) => {
   assert.match(run().stderr, /app\/library\/README.md/)
 })
 
+test('repository automation needs no guide but project folders still do', (t) => {
+  const { write, run } = fixture(t)
+  write('.github/workflows/ci.yml')
+  assert.equal(run().status, 0)
+  write('app/README.md')
+  write('app/.github/config.yml')
+  assert.match(run().stderr, /app\/\.github\/README.md/)
+})
+
+test('a workflow guide is fine but a GitHub homepage override fails', (t) => {
+  const { write, run } = fixture(t)
+  write('.github/AUTOMATION.md')
+  write('.github/workflows/README.md')
+  assert.equal(run().status, 0)
+  write('.github/README.md')
+  assert.match(run().stderr, /shadows the project overview/)
+})
+
 test('root, top-level and docs guides cannot be inherited', (t) => {
   const { write, run } = fixture(t)
   write('README.md', '- `app/` application')
@@ -61,6 +79,7 @@ test('sibling checks use the manifest and the common parent', (t) => {
   write('repositories.json', JSON.stringify({ experiments: 'a'.repeat(40) }))
   write('../experiments/README.md')
   execFileSync('git', ['init', '-q', '../experiments'], { cwd })
+  write('../experiments/.github/workflows/ci.yml')
   write('../experiments/src/example.txt')
   assert.equal(run().status, 0)
   assert.match(run('--siblings').stderr, /experiments\/src\/README.md/)
