@@ -1,15 +1,23 @@
-# 工作区脚本
+# Workspace scripts
 
-[工作区](../README.md) · [开发约定](../AGENTS.md) · [固定版本](../repositories.json)
+[Workspace](../README.md) · [Contributor instructions](../AGENTS.md) · [Pinned revisions](../repositories.json)
 
-- [checkout.mjs](checkout.mjs) 从脚本位置向上两级定位共同父目录。默认只检查同级仓，输出路径、分支、提交与修改状态。传入 --clone 时才通过 SSH 创建缺失的检出。已有目录、符号链接、版本不同或有修改时不写入，报告异常并以非零状态退出。只处理清单中的名称，未指定时检查全部。清单更新前验证目标提交已推送到 main。
-- [check-directories.mjs](check-directories.mjs) 检查本仓 Git 文件与未忽略的新文件。--siblings 可额外检查清单中已检出的同级仓。一级目录和 docs 每级须有 README.md。小目录由最近的 README 使用独立行描述，例如下方形式，路径从说明所在目录起算。
-- [run.mjs](run.mjs) 仅将 npm run dev 和 npm start 转交共同父目录中已有的游戏工程。父工程自行管理依赖和环境。单独检出本仓不能运行游戏。
+## Inspect or populate checkouts
 
-示例格式
+[checkout.mjs](checkout.mjs) locates the common parent two levels above the script. By default it reports each sibling's path, branch, revision, and working tree status. It accepts only names from the manifest and selects all entries if no names are supplied.
+
+Only `--clone` creates missing checkouts over SSH. Existing paths stay untouched. Symlinks, directories without Git metadata, mismatched revisions, and uncommitted changes fail validation. Verify that new pins are available on main before updating the manifest.
+
+## Directory guides
+
+[check-directories.mjs](check-directories.mjs) reads tracked and unignored files in this repository. Add `--siblings` to include checked-out siblings listed in the manifest. Each top-level directory and every directory in docs needs a README.md. For smaller nested directories, the nearest guide may provide one entry per path, relative to that guide.
 
 ```md
-- `helpers/` 本模块格式化函数，不访问网络。
+- `helpers/` Pure formatting helpers with no network access.
 ```
 
-npm test 运行目录与检出测试，临时 Git 夹具不使用真实的其他仓库。npm run check 额外检查实际同级目录及版本，开发中的修改会使严格检查返回非零。
+## Tests and game commands
+
+`npm test` runs isolated tests. `npm run check` also validates actual sibling directories and pins. Local edits fail this strict check.
+
+[run.mjs](run.mjs) forwards `npm run dev` and `npm start` to the existing game project in the parent directory. That project manages its own dependencies and environment.

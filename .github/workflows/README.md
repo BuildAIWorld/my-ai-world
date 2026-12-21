@@ -1,3 +1,3 @@
-# 独立检查
+# Standalone checks
 
-[ci.yml](ci.yml) 在推送与拉取请求中使用 Node.js 24 验证编排仓目录、版本清单和临时 Git 仓库中的检出行为。只读本仓，不持有跨仓凭据，不运行相邻项目。真实联调需在开发者本地执行。
+[ci.yml](ci.yml) tests the manifest, directory guides, and checkout behavior on Node.js 24 for pushes and pull requests. Tests use temporary Git repositories. The workflow has read-only access to this repository and no sibling credentials. Run integration checks locally.

@@ -1,5 +1,5 @@
-# 仓库协作配置
+# Repository automation
 
-存放 GitHub 自动化与协作规则。构建命令由根项目脚本定义，游戏运行时不读取本目录。
+[CI](workflows/README.md) runs the scripts defined in the root package manifest. Game processes do not read this directory.
 
-[上级目录](../README.md) · [开发约定](../AGENTS.md)
+[Workspace](../README.md) · [Contributor instructions](../AGENTS.md)

@@ -1,19 +1,68 @@
 # My AI World · Workspace
 
-[简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+[Repository manifest](repositories.json) · [Commands](#working-with-sibling-repositories) · [CI](.github/workflows/ci.yml) · [License](#license)
 
-Keep this repository next to the modules listed in [repositories.json](repositories.json). Each repository has its own Git history, branch, index and dependencies. No parent Git repository is required for version checks. See [scripts](scripts/README.md), [CI](.github/workflows/README.md), [local documentation rules](AGENTS.md) and [license](LICENSE).
+Reproduce a tested combination of My AI World repositories on one machine. Workspace checks commit IDs and local changes while each project keeps its own Git history, dependencies, and release process.
 
-Use Node.js 24 in this repository. No cross-repository access is required for npm test.
+## Quick start
+
+Use **Git**, **Node.js 24**, npm, and SSH access to this repository. Run the following from the directory that will contain your projects.
 
 ```sh
+git clone git@github.com:BuildAIWorld/workspace.git
+cd workspace
 npm ci
 npm test
-npm run status
-npm run checkout -- experiments
-npm run check
 ```
 
-Status inspects siblings without modifying them. Explicit checkout uses GitHub SSH access to populate missing siblings only. Omit names to select all five. A missing, dirty or mismatched checkout fails validation. A pinned commit behind main is checked out detached in a new clone. Create a branch there before making changes.
+This runs the tooling tests with temporary Git repositories and checks the local directory guides. No sibling checkouts or running nodes are needed.
 
-[Docs](https://github.com/BuildAIWorld/docs), [blockchain](https://github.com/BuildAIWorld/blockchain), [packages](https://github.com/BuildAIWorld/packages), [council](https://github.com/BuildAIWorld/council) and [experiments](https://github.com/BuildAIWorld/experiments) are independent. Only packages is public. The game components web, assets and world-node still run in the original parent project. With that project installed, npm run dev and npm start delegate to it. This repository does not distribute the game, run a chain or store credentials.
+## Working with sibling repositories
+
+The [manifest](repositories.json) pins five repositories. Clone only those you need. For example, to work on simulations, run these commands from `workspace/`.
+
+```sh
+npm run checkout -- experiments
+npm run status -- experiments
+```
+
+A successful status line shows the path, branch, commit, and `clean`. Install each project's dependencies in its own directory. Git is optional in the common parent.
+
+| Sibling | Purpose | Access |
+| --- | --- | --- |
+| [docs](https://github.com/BuildAIWorld/docs) | Shared requirements, designs, and verification records | Private |
+| [blockchain](https://github.com/BuildAIWorld/blockchain) | Vara programs, SDK, and chain tools | Private |
+| [packages](https://github.com/BuildAIWorld/packages) | Protocol and offline game calculations | Public |
+| [council](https://github.com/BuildAIWorld/council) | Governance interface specifications | Private |
+| [experiments](https://github.com/BuildAIWorld/experiments) | Reproducible simulations and demos | Private |
+
+### Full workspace checks
+
+| Command | Behavior |
+| --- | --- |
+| `npm run status` | Read all five checkouts. Missing, dirty, or mismatched repositories produce a nonzero exit. |
+| `npm run checkout` | Clone missing repositories over SSH and validate existing ones. Requires access to all five. |
+| `npm run check` | Run tests, check directory guides across repositories, and validate all pins. |
+
+**Existing checkouts are left untouched.** If a new checkout needs an older commit, the tool checks it out with a detached HEAD. Create a branch before editing. If a working tree differs from its pin, inspect it with `git -C ../experiments status -sb` or the equivalent for that repository.
+
+## Running the game
+
+`npm run dev` and `npm start` delegate to the original parent game project. They require that project's package manifest, installed dependencies, and the appropriate game build. The game components `web`, `assets`, and `world-node` are outside this checkout.
+
+## Maintaining the manifest
+
+Verify that the proposed commit is available on its repository's `main` branch. Test the combination in clean checkouts before updating the pin. Keep local configuration, wallet material, and runtime state outside Git. See the [script guide](scripts/README.md) and [contributor instructions](AGENTS.md).
+
+<details>
+<summary>Other languages</summary>
+
+[Simplified Chinese](README.zh-Hans.md) · [Traditional Chinese](README.zh-Hant.md) · [Japanese](README.ja.md) · [Korean](README.ko.md)
+
+</details>
+
+## License
+
+[GNU GPL v3.0 or later with the Classpath exception 2.0](LICENSE)
+
+`SPDX-License-Identifier: GPL-3.0-or-later WITH Classpath-exception-2.0`
