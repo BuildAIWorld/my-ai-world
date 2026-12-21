@@ -1,0 +1,12 @@
+{
+  "blockchain": "d38025c50d7b9bd95224a93b784d97a9f55ed4e1",
+  "files": {
+    "myaiworld-assets-0.2.0.tgz": "44eb59a35475da2dc06d3aeac2db64c1c3c68ebcf27dca67dc684f6f06a8b39e",
+    "myaiworld-vara-0.2.0.tgz": "093bccfcae35eb418dea50eccd1b3084bbc2f232670a9cafac3fd70577bcfeeb"
+  },
+  "runtime": {
+    "node/gear.mjs": "169007ad183da6bcdbe2e2af4cfa553abd54fe854de2454d449db26dd2d02643",
+    "node/runtime.mjs": "4e05b2bddea98fed997a708eb7483b2237c6ac1ee90127c5239a4ba9c42208f3"
+  },
+  "assets": "9190f96f1e0153ae5e60676b67558c1915ef5e92"
+}

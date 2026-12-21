@@ -21,3 +21,7 @@ Only `--clone` creates missing checkouts over SSH. Existing paths stay untouched
 `npm test` runs isolated tests. `npm run check` also validates actual sibling directories and pins. Local edits fail this strict check.
 
 [run.mjs](run.mjs) forwards `npm run dev` and `npm start` to the existing game project in the parent directory. That project manages its own dependencies and environment.
+
+## Rebuild the private packages
+
+Use Node 24.18.0 and npm 11.16.0. With assets and blockchain checked out alongside this repository, run `node scripts/prepare.mjs /absolute/fresh/output`. The command archives the two commits in game.json from local Git objects. It uses the SDK build lock in scripts/vara-lock.json and leaves the source checkouts untouched. The output path must be new. The two archives are ready for local installation only after both digests pass. The command also prints the path to use for VARA_PACKAGE. Preserve that directory if you start a development node there.
