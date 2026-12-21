@@ -7,7 +7,7 @@ import test from 'node:test'
 
 function fixture(t) {
   const parent = mkdtempSync(join(tmpdir(), 'directory-check-'))
-  const cwd = join(parent, 'workspace')
+  const cwd = join(parent, 'my-ai-world')
   mkdirSync(cwd)
   t.after(() => rmSync(parent, { recursive: true, force: true }))
   execFileSync('git', ['init', '-q'], { cwd })

@@ -18,13 +18,13 @@ test('manifest has one full commit per independent sibling', () => {
 })
 
 test('missing, dirty, mismatched and invalid siblings are never overwritten', (t) => {
-  const cwd = mkdtempSync(join(tmpdir(), 'workspace-check-'))
+  const cwd = mkdtempSync(join(tmpdir(), 'my-ai-world-check-'))
   t.after(() => rmSync(cwd, { recursive: true, force: true }))
-  const dir = join(cwd, 'workspace')
+  const dir = join(cwd, 'my-ai-world')
   mkdirSync(join(dir, 'scripts'), { recursive: true })
   cpSync(new URL('./checkout.mjs', import.meta.url), join(dir, 'scripts/checkout.mjs'))
   const run = (...args) =>
-    spawnSync(process.execPath, ['workspace/scripts/checkout.mjs', ...args], {
+    spawnSync(process.execPath, ['my-ai-world/scripts/checkout.mjs', ...args], {
       cwd,
       encoding: 'utf8',
       env: { ...process.env, GIT_ALLOW_PROTOCOL: 'file' },

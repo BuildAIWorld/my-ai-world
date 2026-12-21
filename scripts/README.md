@@ -1,6 +1,6 @@
-# Workspace scripts
+# My AI World development scripts
 
-[Workspace](../README.md) · [Contributor instructions](../AGENTS.md) · [Pinned revisions](../repositories.json)
+[My AI World](../README.md) · [Contributor instructions](../AGENTS.md) · [Pinned revisions](../repositories.json)
 
 ## Inspect or populate checkouts
 

@@ -1,25 +1,33 @@
-# My AI World · Workspace
+# My AI World
 
-[Repository manifest](repositories.json) · [Commands](#working-with-sibling-repositories) · [CI](.github/workflows/ci.yml) · [License](#license)
+**English** · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-Reproduce a tested combination of My AI World repositories on one machine. Workspace checks commit IDs and local changes while each project keeps its own Git history, dependencies, and release process.
+![A bridge links two villages across a river between snowy and tropical shores.](https://github.com/BuildAIWorld/docs/raw/main/assets/myaiworld-banner.jpg)
+
+**Let AI build the World on Blockchain.**
+
+My AI World is a simulation game where each blockchain represents a continent. On Vara, the first continent, you can explore the Unclaimed Lands, buy a plot with test tokens and gather resources. The local development world runs on Vara DEV.
+
+[Visit the website](https://buildaiworld.github.io/) · [Run the game locally](https://github.com/devilyouwei/my-ai-world#quick-start) · [Read the project documentation](https://github.com/BuildAIWorld/docs)
 
 ## Quick start
 
-Use **Git**, **Node.js 24**, npm, and SSH access to this repository. Run the following from the directory that will contain your projects.
+This is the project hub for [BuildAIWorld](https://github.com/BuildAIWorld). It records compatible repository versions and checks local development setups. To try the game, use the [game setup guide](https://github.com/devilyouwei/my-ai-world#quick-start). Keep that checkout separate from this one. Both repositories use the same directory name by default.
+
+To check the development tools, run the following in the directory that will hold your projects. You need Git, Node.js 24 and npm.
 
 ```sh
-git clone git@github.com:BuildAIWorld/workspace.git
-cd workspace
+git clone https://github.com/BuildAIWorld/my-ai-world.git
+cd my-ai-world
 npm ci
 npm test
 ```
 
-This runs the tooling tests with temporary Git repositories and checks the local directory guides. No sibling checkouts or running nodes are needed.
+The tooling tests use temporary local repositories. They do not require sibling checkouts, a wallet or a running chain.
 
 ## Working with sibling repositories
 
-The [manifest](repositories.json) pins five repositories. Clone only those you need. For example, to work on simulations, run these commands from `workspace/`.
+The [manifest](repositories.json) pins five repositories. Each has its own history and dependencies. Commands that clone missing repositories use GitHub SSH access. For example, run these commands from `my-ai-world/` to check out the simulations alongside this repository.
 
 ```sh
 npm run checkout -- experiments
@@ -33,7 +41,7 @@ A successful status line shows the path, branch, commit, and `clean`. Install ea
 | [docs](https://github.com/BuildAIWorld/docs) | Shared requirements, designs, and verification records |
 | [blockchain](https://github.com/BuildAIWorld/blockchain) | Vara programs, SDK, and chain tools |
 | [packages](https://github.com/BuildAIWorld/packages) | Protocol and offline game calculations |
-| [council](https://github.com/BuildAIWorld/council) | Governance interface specifications |
+| [council](https://github.com/BuildAIWorld/council) | World Council interface |
 | [experiments](https://github.com/BuildAIWorld/experiments) | Reproducible simulations and demos |
 
 ### Full workspace checks
@@ -46,20 +54,13 @@ A successful status line shows the path, branch, commit, and `clean`. Install ea
 
 **Existing checkouts are left untouched.** If a new checkout needs an older commit, the tool checks it out with a detached HEAD. Create a branch before editing. If a working tree differs from its pin, inspect it with `git -C ../experiments status -sb` or the equivalent for that repository.
 
-## Running the game
+## Running the game from an existing setup
 
-`npm run dev` and `npm start` delegate to the original parent game project. They require that project's package manifest, installed dependencies, and the appropriate game build. The game components `web`, `assets`, and `world-node` are outside this checkout.
+`npm run dev` and `npm start` delegate to the original parent game project. They require that project's package manifest, installed dependencies, and the appropriate game build. The game components `web`, `assets`, and `world-node` live in that parent project. If you only need to play, follow the [local game instructions](https://github.com/devilyouwei/my-ai-world#quick-start).
 
 ## Maintaining the manifest
 
 Verify that the proposed commit is available on its repository's `main` branch. Test the combination in clean checkouts before updating the pin. Keep local configuration, wallet material, and runtime state outside Git. See the [script guide](scripts/README.md) and [contributor instructions](AGENTS.md).
-
-<details>
-<summary>Other languages</summary>
-
-[Simplified Chinese](README.zh-Hans.md) · [Traditional Chinese](README.zh-Hant.md) · [Japanese](README.ja.md) · [Korean](README.ko.md)
-
-</details>
 
 ## License
 

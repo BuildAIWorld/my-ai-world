@@ -1,8 +1,8 @@
-# Workspace 开发约定
+# My AI World 主仓开发约定
 
 ## 本地共享文档
 
-从本仓根向上一级进入 `../docs/`，先读 `../docs/README.md`。本机标准布局为 `build-ai-world/workspace` 与 `build-ai-world/docs` 同级。路径均相对于仓库根，不相对于当前子目录。
+从本仓根向上一级进入 `../docs/`，先读 `../docs/README.md`。本机标准布局为 `build-ai-world/my-ai-world` 与 `build-ai-world/docs` 同级。路径均相对于仓库根，不相对于当前子目录。
 
 遇到 https://github.com/BuildAIWorld/docs 链接，只读对应的本机文档。去掉 /blob/main/、/tree/main/ 或 /raw/main/，将余下路径接到 ../docs/，目录取 README.md，锚点定位标题。不得越出文档根。例如 /blob/main/development/devops/README.md 对应 ../docs/development/devops/README.md。固定版本用 git -C ../docs show <版本>:<相对路径>。缺失时说明缺失项并询问，不自动访问 GitHub、拉取、切换分支或复制文档进本仓。
 
