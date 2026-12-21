@@ -8,11 +8,14 @@ import pins from '../repositories.json' with { type: 'json' }
 
 test('manifest has one full commit per independent sibling', () => {
   assert.deepEqual(Object.keys(pins).sort(), [
+    'assets',
     'blockchain',
     'council',
     'docs',
     'experiments',
     'packages',
+    'web',
+    'world-node',
   ])
   for (const sha of Object.values(pins)) assert.match(sha, /^[0-9a-f]{40}$/)
 })

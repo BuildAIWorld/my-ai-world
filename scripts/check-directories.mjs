@@ -16,7 +16,12 @@ function projectFiles(dir, base = root) {
 }
 const files = projectFiles('.')
 const siblings = new Set()
-if (process.argv.includes('--siblings')) {
+if (process.argv.includes('--game')) {
+  for (const name of ['assets', 'world-node', 'web']) {
+    siblings.add(name)
+    files.push(...projectFiles(name, path.join(root, '..')))
+  }
+} else if (process.argv.includes('--siblings')) {
   const pins = JSON.parse(readFileSync(path.join(root, 'repositories.json'), 'utf8'))
   for (const repo of Object.keys(pins)) {
     if (!/^[a-z][a-z0-9-]*$/.test(repo)) throw Error('Invalid repository name')

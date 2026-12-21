@@ -1,26 +1,26 @@
-import { spawn } from 'node:child_process'
-import { existsSync, readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
+import { createHash } from 'node:crypto'
+import pins from '../game.json' with { type: 'json' }
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { resolve } from 'node:path'
+import { readFileSync } from 'node:fs'
 
-const task = process.argv[2]
 const root = fileURLToPath(new URL('../../', import.meta.url))
-const manifest = new URL('../../package.json', import.meta.url)
-if (!existsSync(manifest) || !process.env.npm_execpath) {
-  throw Error('Use npm run dev or npm start alongside the local game workspace at ' + root)
+const task = process.argv[2]
+if (!['start', 'dev'].includes(task)) throw Error('Expected dev or start')
+for (const name of ['web', 'world-node']) {
+  const pkg = JSON.parse(readFileSync(resolve(root, name, 'package.json'), 'utf8'))
+  if (pkg.name !== '@myaiworld/' + name) throw Error('Unexpected sibling ' + name)
 }
-const parent = JSON.parse(readFileSync(manifest, 'utf8'))
-if (
-  !['dev', 'start'].includes(task) ||
-  parent.name !== 'my-ai-world' ||
-  !parent.scripts?.[task] ||
-  !['web', 'world-node'].every((name) => parent.workspaces?.includes(name))
-) {
-  throw Error('Expected the local My AI World game workspace at ' + root)
+if (!process.env.VARA_PACKAGE) throw Error('Set VARA_PACKAGE to the prepared Vara package')
+for (const [name, hash] of Object.entries(pins.runtime)) {
+  const bytes = readFileSync(resolve(process.env.VARA_PACKAGE, name))
+  if (createHash('sha256').update(bytes).digest('hex') !== hash)
+    throw Error('Vara runtime mismatch ' + name)
 }
-const child = spawn(process.execPath, [process.env.npm_execpath, 'run', task], {
-  cwd: root,
-  stdio: 'inherit',
-})
-child.on('exit', (code) => {
-  process.exitCode = code ?? 1
+const runtime = resolve(process.env.VARA_PACKAGE, 'node/runtime.mjs')
+const { runWithNetwork } = await import(pathToFileURL(runtime))
+if (task === 'start') process.env.WEB_DIST = resolve(root, 'web/dist')
+await runWithNetwork(task, process.argv.slice(3), {
+  start: [process.execPath, resolve(root, 'world-node/dist/index.js')],
+  dev: [process.execPath, fileURLToPath(new URL('dev.mjs', import.meta.url))],
 })

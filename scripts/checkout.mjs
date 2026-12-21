@@ -7,7 +7,8 @@ import revisions from '../repositories.json' with { type: 'json' }
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const args = process.argv.slice(2)
-const clone = args[0] === '--clone'
+const https = args[0] === '--https'
+const clone = https || args[0] === '--clone'
 const selected = clone ? args.slice(1) : args
 const names = selected.length ? selected : Object.keys(revisions)
 const git = (...args) =>
@@ -37,7 +38,9 @@ for (const name of names) {
         '--single-branch',
         '--branch',
         'main',
-        'git@github.com:BuildAIWorld/' + name + '.git',
+        (https ? 'https://github.com/BuildAIWorld/' : 'git@github.com:BuildAIWorld/') +
+          name +
+          '.git',
         name,
       )
       if (git('-C', name, 'rev-parse', 'HEAD') !== expected) {

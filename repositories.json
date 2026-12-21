@@ -1,7 +1,10 @@
 {
   "docs": "cfac5b5a8bfcfeb843952db65d047f079029d866",
-  "blockchain": "87484dab346ea681fa734f02f437c5f485b3c463",
+  "blockchain": "d38025c50d7b9bd95224a93b784d97a9f55ed4e1",
   "packages": "a7c9c511c4d418a4904854bc54530ed16f92bd1f",
   "council": "834403031d3c22affe5e4ef9bda1e69e871612d6",
-  "experiments": "07f87dd2bd1e3cdef23cb1068e9e9ce87dc9217a"
+  "experiments": "07f87dd2bd1e3cdef23cb1068e9e9ce87dc9217a",
+  "assets": "9190f96f1e0153ae5e60676b67558c1915ef5e92",
+  "world-node": "86f37cd5d3ec82a94ff1351aa06957abd6849916",
+  "web": "8db8f1e9834ac576bf01ac79d904669971b2b9ad"
 }

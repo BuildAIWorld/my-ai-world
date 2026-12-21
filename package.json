@@ -11,7 +11,10 @@
     "checkout": "node scripts/checkout.mjs --clone",
     "status": "node scripts/checkout.mjs",
     "check": "npm test && node scripts/check-directories.mjs --siblings && npm run status",
-    "dev": "node scripts/run.mjs dev",
-    "start": "node scripts/run.mjs start"
+    "dev": "node --env-file-if-exists=.env scripts/run.mjs dev",
+    "start": "node --env-file-if-exists=.env scripts/run.mjs start",
+    "check:game": "node scripts/check-directories.mjs --game && node scripts/game.mjs",
+    "checkout:game": "node scripts/checkout.mjs --https assets blockchain world-node web",
+    "setup:game": "node scripts/setup.mjs"
   }
 }
