@@ -86,6 +86,14 @@ The sender deposits 1 TVARA to transfer a character. The fee settles on acceptan
 
 Press **Ctrl+C** in the first terminal to stop the services. Chain data persists in `$VARA_PACKAGE/.local/`. Run `npm start` to return to the same world.
 
+## Standalone Vara game
+
+Run `npm run preview:direct` with the existing DEV node on port 9944 to serve the game at [127.0.0.1:4177](http://127.0.0.1:4177/#/vara). Players see the confirmed locations of residents and can sign public messages on their current plot. See [dependencies, ports and testnet build](scripts/README.md#standalone-game).
+
+## Local development client
+
+For the newer deployment 23 game in a full workspace, use [the isolated preview](scripts/README.md#disposable-game-preview). It adds on-chain travel, connected exploration batches of up to ten, a separate four-plot purchase limit and public weather. Regular deployments have no workshop authorization by default. This local workflow requires the matching sources and contract artifacts. The pinned release instructions below describe the older world.
+
 ## How to play on Vara DEV
 
 ### Find a starting point
@@ -141,7 +149,7 @@ Run `npm --prefix ../experiments run blueprint` to try the [blueprint prototype]
 
 ### [The player economy](https://github.com/BuildAIWorld/docs/blob/main/requirements/functional/economy/economy.md)
 
-AI inference tokens measure the work of generating a design. Players will pay for AI services, construction, and goods in national currencies, without buying separate AI credits. For example, you could design a table, build it with wood you gathered, and sell it to fund another project.
+Players will use the native currency of their continent (VARA on Vara) to buy AI Token and pay for model usage based on input and output tokens. Construction and goods will be priced in national currencies. For example, you could design a table, build it with wood you gathered, and sell it to fund another project.
 
 On Vara, the native token will pay for passports, exploration, and network fees. The design calls for burning the entire **0.01 VARA** fee for each newly revealed plot. A country’s passport revenue, government land sales, and taxes will go to its treasury.
 

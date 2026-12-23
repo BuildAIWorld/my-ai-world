@@ -90,6 +90,10 @@ npm --prefix ../blockchain/vara run fund -- YOUR_PUBLIC_ADDRESS
 
 在第一個終端機按 **Ctrl+C** 停止服務。鏈資料保存在 `$VARA_PACKAGE/.local/`，再次執行 `npm start` 即可回到同一個世界。
 
+## 本機開發版
+
+完整工作區可執行[隔離預覽](scripts/README.md#disposable-game-preview)。部署 23 支援鏈上通勤、連通探索最多十格、單批購地最多四格和即時遊戲天氣。預設未授權工坊。請使用相符的原始碼與合約產物。下方固定發行版的說明適用於舊世界。
+
 ## 目前玩法 · Vara DEV
 
 ### 選擇起點
@@ -145,7 +149,7 @@ npm --prefix ../experiments ci
 
 ### [玩家經濟](https://github.com/BuildAIWorld/docs/blob/main/requirements/functional/economy/economy.md)
 
-AI 生成設計所消耗的推論 Token 用於核算成本。玩家用國家貨幣支付 AI 服務、建造和商品費用，無需另購 AI 點數。例如，你可以設計一張桌子，用採集的木材製作，賣出後用所得資助下一次創作。
+玩家用所在大陸的原生幣（首發 VARA）購買 AI Token，按模型實際輸入和輸出用量支付 AI Token。建造和商品交易使用國家貨幣。例如，你可以設計一張桌子，用採集的木材製作，賣出後用所得資助下一次創作。
 
 在 Vara 大陸，護照費、探索費和網路費將用原生代幣支付。按設計，每成功揭曉一格收取的 **0.01 VARA** 探索費將全額銷毀。各國的護照收入、政府售地收入和稅收全部進入本國國庫。
 
