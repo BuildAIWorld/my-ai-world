@@ -19,7 +19,7 @@
 
 ## 合约更新顺序
 
-按[发布顺序](../docs/requirements/technical/README.md#合约与客户端发布顺序)执行。先更新 docs 并经用户确认，再改 blockchain 合约，测试通过后部署到目标链并在 GitHub 发布对应版本。两项完成后才改 SDK，验证通过后发布到 npm。确认新包可安装后，Web 与 Council 才分别更新依赖，按接口或语义变化适配。上一步未通过不得提前进入下一步。签名、部署、推送和发布须有明确授权。
+按[发布顺序](../docs/requirements/technical/README.md#合约与客户端发布顺序)执行。先更新 docs 并经用户确认，再改 blockchain 合约，测试通过后部署到目标链并在 GitHub 发布对应版本。两项完成后才改 SDK，测试通过后按下文 GitHub Actions 流程发布。npm 回读通过后，受影响的 Web、Council 和 world-node 分别锁版、适配接口或语义变化并回归。上一步未通过不得提前进入下一步。签名、部署、推送和发布须有明确授权。
 
 编排只消费已验证的发布版本，记录合约提交、部署与 SDK 版本的对应关系。不得用本地打包、兄弟仓 dist 或前端预览替代正式 npm 交付，不在编排脚本判断业务 ABI。
 
@@ -31,6 +31,22 @@
 
 素材需求或格式变更先更新 docs 并确认。制作后校验授权、规范和摘要，预览最终字节、验收并发布版本化内容，保留可回退版本。兼容的动态纯数据只切换已审核清单，禁止执行投稿代码。内置模型、纹理代码或接口变化再更新 assets SDK，禁止将私人原件和组织投稿打入 npm。
 
-两类 SDK 均须独立构建、测试、审包并在空项目验证安装及类型。经授权发布 npm，复验注册表包后受影响应用才能分别锁定版本、适配并回归。禁止新增兄弟源码、dist 或本地归档依赖。候选包只用于隔离验证，旧应用在迁移前保留原锁。发布、部署与推送单独授权。
+两类 SDK 均须独立构建、测试、审包并在空项目验证安装及类型。经授权由 GitHub Actions 发布到 npm，回读通过后受影响应用才能分别锁定版本、适配并回归。禁止新增兄弟源码、dist 或本地归档依赖。候选包只用于隔离验证，旧应用在迁移前保留原锁。发布、部署与推送单独授权。
 
 Web、Council 和官网从 npm 精确锁定 @myaiworld/assets，提交对应锁文件。升级前核验正式归档摘要和独立安装，应用 CI 不检出素材仓制包。当前 world-node 与 Web 对齐 npm 版本，仅历史 game.json 检出保留旧包重建路径。
+
+## npm 自动发布
+
+按 [OPS-0020](../docs/development/devops/README.md#ops-0020) 执行。四个公共包由所属仓库的 GitHub Actions 工作流 `.github/workflows/publish.yml` 发布。下表中 `X.Y.Z` 为正式版本号。
+
+| 仓库 | npm 包 | 发布标签 |
+| --- | --- | --- |
+| packages | `@myaiworld/protocol` | `protocol-vX.Y.Z` |
+| packages | `@myaiworld/game-core` | `game-core-vX.Y.Z` |
+| blockchain | `@myaiworld/vara` | `vara-sdk-vX.Y.Z` |
+| assets | `@myaiworld/assets` | `assets-sdk-vX.Y.Z` |
+
+1. 手动更新公开包版本，验证测试、导出及隔离安装。将改动经授权推送到 main，普通推送与 PR 不会发布 npm。
+2. 在 main 手动运行 `publish.yml`，将完整标签名填入 `candidate` 做只读演练。确认 CI、演练和待发布提交一致。演练不会发布。
+3. 逐包、逐版本取得明确发布授权后，由管理员在已验证的 main 提交上创建并推送对应受保护标签。禁止移动或删除标签。仅 GitHub 托管的发布作业通过 npm Trusted Publishing（OIDC）发布已校验的归档并生成来源证明，禁止本地直接发版或使用长期 npm 令牌。
+4. 等待 `verify` 从公共注册表回读，核对精确版本、SHA-512 和独立安装结果。相同版本且摘要一致仅复验，摘要冲突立即停止。超时先核实 npm 状态，禁止盲目重发。通过后才可升级消费端，发包不自动部署应用。
