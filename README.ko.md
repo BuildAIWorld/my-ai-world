@@ -92,7 +92,7 @@ npm --prefix ../blockchain/vara run fund -- YOUR_PUBLIC_ADDRESS
 
 ## 로컬 개발 버전
 
-전체 작업 공간에서 [임시 미리보기](scripts/README.md#disposable-game-preview)를 실행할 수 있습니다. 배포 버전 23은 온체인 이동, 연결된 최대 10칸 탐사, 한 번에 최대 4칸 구매 및 게임 내 날씨를 지원합니다. 공방은 기본적으로 승인되지 않습니다. 일치하는 소스와 계약 빌드가 필요합니다. 아래 고정 릴리스 설명은 이전 월드에 적용됩니다.
+Web, Council, 공식 사이트는 [로컬 에셋 SDK](scripts/README.md#local-client-integration)를 공유합니다. 고정된 패키지를 준비하고 9944에서 호환되는 7개 프로그램의 DEV를 실행하세요. 메인 저장소에서 `npm run preview:direct`를 실행한 뒤 [게임](http://127.0.0.1:4177/#/vara)을 여세요. game.json 구성과 아래 플레이 방법은 이전 월드용입니다.
 
 ## Vara DEV 플레이 방법
 

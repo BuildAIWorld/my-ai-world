@@ -15,9 +15,7 @@
     "start": "node --env-file-if-exists=.env scripts/run.mjs start",
     "check:game": "node scripts/check-directories.mjs --game && node scripts/game.mjs",
     "checkout:game": "node scripts/checkout.mjs --https assets blockchain world-node web",
-    "build:direct": "node scripts/preview-client.mjs --test",
     "preview:direct": "node scripts/preview-client.mjs --direct",
-    "preview:client": "node scripts/preview-client.mjs",
     "build:client": "node scripts/client.mjs",
     "setup:game": "node scripts/setup.mjs"
   }

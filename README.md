@@ -88,11 +88,11 @@ Press **Ctrl+C** in the first terminal to stop the services. Chain data persists
 
 ## Standalone Vara game
 
-Run `npm run preview:direct` with the existing DEV node on port 9944 to serve the game at [127.0.0.1:4177](http://127.0.0.1:4177/#/vara). Players see the confirmed locations of residents and can sign public messages on their current plot. See [dependencies, ports and testnet build](scripts/README.md#standalone-game).
+Run `npm run preview:direct` with the existing DEV node on port 9944 to serve the game at [127.0.0.1:4177](http://127.0.0.1:4177/#/vara). Players see the confirmed locations of residents and can sign public messages on their current plot. See [dependencies and local ports](scripts/README.md#standalone-game).
 
 ## Local development client
 
-For the newer deployment 23 game in a full workspace, use [the isolated preview](scripts/README.md#disposable-game-preview). It adds on-chain travel, connected exploration batches of up to ten, a separate four-plot purchase limit and public weather. Regular deployments have no workshop authorization by default. This local workflow requires the matching sources and contract artifacts. The pinned release instructions below describe the older world.
+The current Web, Council and website builds share the local Assets SDK. Prepare the [locked package](scripts/README.md#local-client-integration) before installing dependencies. The game.json stack and the instructions below describe the earlier world.
 
 ## How to play on Vara DEV
 

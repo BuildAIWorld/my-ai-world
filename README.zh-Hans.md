@@ -92,7 +92,7 @@ npm --prefix ../blockchain/vara run fund -- YOUR_PUBLIC_ADDRESS
 
 ## 本地开发版
 
-完整工作区可运行[隔离预览](scripts/README.md#disposable-game-preview)。部署 23 支持链上通勤、连通探索最多十格、单批购地最多四格和实时游戏天气。默认未授权工坊。请使用匹配的源码和合约产物。下方固定发行版的说明适用于旧世界。
+当前 Web、Council 和官网共用[本地素材 SDK](scripts/README.md#local-client-integration)。请先准备锁定的素材包。在 9944 运行匹配的七程序 DEV 后，从主仓执行 `npm run preview:direct`，打开[独立游戏](http://127.0.0.1:4177/#/vara)。上面的 game.json 联合版本和下方玩法说明适用于旧世界。
 
 ## 当前玩法 · Vara DEV
 

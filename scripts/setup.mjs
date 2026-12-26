@@ -1,3 +1,4 @@
+import { artwork, prepareArtwork } from './asset-sdk.mjs'
 import { execFileSync } from 'node:child_process'
 import { copyFileSync, constants, existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -12,7 +13,10 @@ run(['scripts/checkout.mjs', 'assets', 'blockchain', 'world-node', 'web'])
 run(['scripts/prepare.mjs', out])
 for (const name of ['assets', 'world-node', 'web']) {
   const cwd = join(root, name)
-  if (name !== 'assets') {
+  const pkg = JSON.parse(readFileSync(join(cwd, 'package.json')))
+  if (name === 'web' && pkg.dependencies['@myaiworld/assets'] === 'file:' + artwork) {
+    prepareArtwork()
+  } else if (name === 'world-node' || (name === 'web' && pkg.dependencies['@myaiworld/assets']?.startsWith('file:'))) {
     for (const file of Object.keys(pins.files)) {
       const from = join(out, file)
       const to = join(cwd, file)

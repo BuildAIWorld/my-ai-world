@@ -92,7 +92,7 @@ npm --prefix ../blockchain/vara run fund -- YOUR_PUBLIC_ADDRESS
 
 ## ローカル開発版
 
-全リポジトリを含む環境では[一時プレビュー](scripts/README.md#disposable-game-preview)を使えます。デプロイ 23 ではオンチェーン移動、隣接する最大 10 区画の探索、最大 4 区画の購入、ゲーム内の天気に対応します。初期状態では工房の許可はありません。対応するソースとコントラクトのビルドが必要です。以下は旧ワールドの固定リリース向けです。
+Web、Council、公式サイトは[ローカル素材 SDK](scripts/README.md#local-client-integration) を共有します。固定版を用意し、対応する 7 プログラムの DEV を 9944 で起動してから、メインリポジトリで `npm run preview:direct` を実行し、[ゲーム](http://127.0.0.1:4177/#/vara) を開きます。game.json の構成と以下の遊び方は旧ワールド向けです。
 
 ## Vara DEV の遊び方
 

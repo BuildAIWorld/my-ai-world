@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import test from 'node:test'
 import pins from '../game.json' with { type: 'json' }
 
@@ -29,7 +33,7 @@ test('local client build rejects a different workspace before installing', () =>
   assert.match(result.stderr, /Unexpected package/)
 })
 
-test('disposable client never runs against a selected public network', () => {
+test('retired disposable preview cannot start a network', () => {
   const result = spawnSync(process.execPath, ['scripts/preview-client.mjs'], {
     encoding: 'utf8',
     env: { ...process.env, VARA_NETWORK: 'main' },
@@ -38,9 +42,11 @@ test('disposable client never runs against a selected public network', () => {
   assert.match(result.stderr, /only local DEV/)
 })
 
-test('direct preview and public compilation reject missing or conflicting selection', () => {
+test('preview refuses testnet, retired compilation and unexpected options', () => {
   for (const [args, network] of [
     [['--direct'], 'test'],
+    [['--test', 'file.json'], 'test'],
+    [['--direct', 'other'], 'dev'],
     [['--test'], 'test'],
     [['--test', 'file.json'], 'main'],
   ]) {
@@ -49,7 +55,7 @@ test('direct preview and public compilation reject missing or conflicting select
       env: { ...process.env, VARA_NETWORK: network },
     })
     assert.equal(result.status, 1)
-    assert.match(result.stderr, /only local DEV|testnet manifest/)
+    assert.match(result.stderr, /only local DEV/)
   }
 })
 
@@ -61,5 +67,33 @@ test('current DEV preview refuses options that create another world or sign demo
     })
     assert.equal(result.status, 1)
     assert.match(result.stderr, /Temporary worlds and demo signers are disabled/)
+  }
+})
+
+test('local SDK checks every application lock and never replaces unexpected bytes', (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'asset-lock-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const script = join(root, 'hub/scripts/asset-sdk.mjs')
+  mkdirSync(join(root, 'hub/scripts'), { recursive: true })
+  copyFileSync(new URL('asset-sdk.mjs', import.meta.url), script)
+  const run = (name) => spawnSync(process.execPath, [script, name], { encoding: 'utf8' })
+  assert.match(run('other').stderr, /Unknown SDK consumer/)
+  const file = 'myaiworld-assets-1.0.0.tgz'
+  const spec = 'file:' + file
+  const integrity = 'sha512-' + createHash('sha512').update('reviewed').digest('base64')
+  for (const name of ['web', 'council', 'website']) {
+    const dir = join(root, name)
+    mkdirSync(dir)
+    writeFileSync(join(dir, 'package.json'), JSON.stringify({ dependencies: { '@myaiworld/assets': spec } }))
+    const lock = (resolved) => writeFileSync(join(dir, 'package-lock.json'), JSON.stringify({
+      packages: { 'node_modules/@myaiworld/assets': { version: '1.0.0', resolved, integrity } },
+    }))
+    writeFileSync(join(dir, file), 'reviewed')
+    lock('file:other.tgz')
+    assert.match(run(name).stderr, /Expected the locked local Assets SDK/)
+    lock(spec)
+    assert.equal(run(name).status, 0)
+    writeFileSync(join(dir, file), 'changed')
+    assert.match(run(name).stderr, /Assets SDK mismatch/)
   }
 })
