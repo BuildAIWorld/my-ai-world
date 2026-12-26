@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { checkRegistrySDK } from './asset-sdk.mjs'
+import { checkConsumer, checkRegistrySDK, usesLegacyArchives } from './asset-sdk.mjs'
 import test from 'node:test'
 import pins from '../game.json' with { type: 'json' }
 
@@ -88,4 +88,29 @@ test('Web SDKs require an exact npm version, registry tarball and SHA-512', () =
     pkg.dependencies[id] = '^1.0.0'
     assert.throws(() => check({}), /pinned registry SDK/)
   }
+})
+
+test('current Web and World Node use npm, only historical pairs use game archives', () => {
+  const dependencies = {}
+  const packages = {}
+  for (const name of ['assets', 'vara', 'game-core', 'protocol']) {
+    const id = '@myaiworld/' + name
+    dependencies[id] = '1.0.1'
+    packages['node_modules/' + id] = {
+      version: dependencies[id],
+      resolved: 'https://registry.npmjs.org/' + id + '/-/' + name + '-1.0.1.tgz',
+      integrity: 'sha512-' + createHash('sha512').update(id).digest('base64'),
+    }
+  }
+  const legacy = () => usesLegacyArchives({ dependencies }, pins.files)
+  assert.equal(legacy(), false)
+  checkConsumer({ dependencies }, { packages })
+  delete packages['node_modules/@myaiworld/protocol']
+  assert.throws(() => checkConsumer({ dependencies }, { packages }), /protocol/)
+  dependencies['@myaiworld/assets'] = 'file:myaiworld-assets-0.2.0.tgz'
+  assert.throws(legacy, /Unexpected local/)
+  dependencies['@myaiworld/vara'] = 'file:myaiworld-vara-0.2.0.tgz'
+  assert.equal(legacy(), true)
+  dependencies['@myaiworld/assets'] = 'file:unreviewed.tgz'
+  assert.throws(legacy, /Unexpected local/)
 })

@@ -1,4 +1,4 @@
-import { checkRegistrySDK } from './asset-sdk.mjs'
+import { checkConsumer, usesLegacyArchives } from './asset-sdk.mjs'
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
@@ -10,11 +10,10 @@ for (const name of ['assets', 'world-node', 'web']) {
   const cwd = fileURLToPath(new URL('../../' + name + '/', import.meta.url))
   const pkg = JSON.parse(readFileSync(join(cwd, 'package.json')))
   if (pkg.name !== '@myaiworld/' + name) throw Error('Unexpected sibling ' + name)
-  const legacyWeb = name === 'web' && pkg.dependencies['@myaiworld/assets'] === 'file:myaiworld-assets-0.2.0.tgz'
-  if (name === 'web' && !legacyWeb) {
-    checkRegistrySDK(pkg, JSON.parse(readFileSync(join(cwd, 'package-lock.json'))), 'assets')
-  }
-  if (name === 'world-node' || legacyWeb) {
+  const consumer = name === 'world-node' || name === 'web'
+  const legacy = consumer && usesLegacyArchives(pkg, pins.files)
+  if (consumer && !legacy) checkConsumer(pkg, JSON.parse(readFileSync(join(cwd, 'package-lock.json'))))
+  if (legacy) {
     for (const [file, hash] of Object.entries(pins.files)) {
       const actual = createHash('sha256')
         .update(readFileSync(join(cwd, file)))

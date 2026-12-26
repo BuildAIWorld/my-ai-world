@@ -24,12 +24,12 @@
 
 Use Node 24. Put assets, world-node and web next to this checkout. The game pins in [game.json](../game.json) identify the local inputs independently of the published repository manifest. Use a trusted external artifact directory. Do not commit the archives.
 
-1. Use the [rebuild command](#rebuild-the-private-packages) to normalize archive permissions. Check that its archive and the prepared Vara archive match the SHA-256 values in game.json. Copy both into world-node. For current Web use the [client build](#local-client-integration). Current Web uses the pinned Vara and Assets SDKs from npm.
+1. Current Web and World Node install Assets, Vara, Game Core and Protocol from npm. Use [the client build](#local-client-integration) for Web. Only historical checkouts declaring both game.json archives need the [rebuild command](#rebuild-the-private-packages). Setup prepares the pair once and copies it only to those consumers.
 2. Run `npm ci` in each consumer. From this repository run `npm run check:game` to check directory guides, package hashes and all three builds and test suites. This does not start a network.
 3. Set VARA_PACKAGE to the absolute path of the prepared Vara build in the environment or a local .env. Use the runtime from the same pinned blockchain revision with node/runtime.mjs and node/gear.mjs intact. The build directory must have its own dependencies and compiled SDK. Keep it outside any public directory. The runtime can start a local development node and stores data under that package. Never clean this directory as part of an upgrade.
 4. [run.mjs](run.mjs) validates the runtime files and delegates network startup to Vara. Use `npm run dev` for Vite and the API or `npm start` to serve web/dist through the API. OFFICIAL_RESOURCES selects a separate approved data directory. See [.env.example](../.env.example).
 
-The consumer workflows rebuild their inputs from fixed public revisions. The combined job runs `npm run checkout:game`, then `npm run setup:game -- "$RUNNER_TEMP/game"` and `npm run check:game`. Setup installs the pinned dependencies in the three game modules. Use it on fresh checkouts. Only update the published pins after the repositories are available.
+The independent consumer workflows use npm lockfiles. The combined workflow tests the historical revisions in repositories.json. The combined job runs `npm run checkout:game`, then `npm run setup:game -- "$RUNNER_TEMP/game"` and `npm run check:game`. Setup installs the pinned dependencies in the three game modules. Use it on fresh checkouts. Only update the published pins after the repositories are available.
 
 ## Rebuild the private packages
 

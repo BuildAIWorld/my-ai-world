@@ -10,3 +10,19 @@ export function checkRegistrySDK(pkg, lock, name) {
     !/^sha512-[A-Za-z0-9+/]{86}==$/.test(entry.integrity)
   ) throw Error('Expected a pinned registry SDK for ' + id)
 }
+
+// Only the pinned historical pair can opt into archive preparation.
+export function usesLegacyArchives(pkg, files) {
+  const names = ['assets', 'vara']
+  const local = names.filter((name) => pkg.dependencies['@myaiworld/' + name]?.startsWith('file:'))
+  if (!local.length) return false
+  if (local.length !== names.length || !names.every((name) => {
+    const file = pkg.dependencies['@myaiworld/' + name].slice(5)
+    return file.startsWith('myaiworld-' + name + '-') && Object.hasOwn(files, file)
+  })) throw Error('Unexpected local SDK dependencies')
+  return true
+}
+
+export function checkConsumer(pkg, lock) {
+  for (const name of ['assets', 'vara', 'game-core', 'protocol']) checkRegistrySDK(pkg, lock, name)
+}

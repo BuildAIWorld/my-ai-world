@@ -1,4 +1,4 @@
-import { checkRegistrySDK } from './asset-sdk.mjs'
+import { checkConsumer, usesLegacyArchives } from './asset-sdk.mjs'
 import { execFileSync } from 'node:child_process'
 import { copyFileSync, constants, existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -10,15 +10,18 @@ const out = resolve(process.argv[2])
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const run = (args, cwd) => execFileSync(process.execPath, args, { cwd, stdio: 'inherit' })
 run(['scripts/checkout.mjs', 'assets', 'blockchain', 'world-node', 'web'])
-run(['scripts/prepare.mjs', out])
+let prepared = false
 for (const name of ['assets', 'world-node', 'web']) {
   const cwd = join(root, name)
   const pkg = JSON.parse(readFileSync(join(cwd, 'package.json')))
-  const legacyWeb = name === 'web' && pkg.dependencies['@myaiworld/assets'] === 'file:myaiworld-assets-0.2.0.tgz'
-  if (name === 'web' && !legacyWeb) {
-    checkRegistrySDK(pkg, JSON.parse(readFileSync(join(cwd, 'package-lock.json'))), 'assets')
-  }
-  if (name === 'world-node' || legacyWeb) {
+  const consumer = name === 'world-node' || name === 'web'
+  const legacy = consumer && usesLegacyArchives(pkg, pins.files)
+  if (consumer && !legacy) checkConsumer(pkg, JSON.parse(readFileSync(join(cwd, 'package-lock.json'))))
+  if (legacy) {
+    if (!prepared) {
+      run(['scripts/prepare.mjs', out])
+      prepared = true
+    }
     for (const file of Object.keys(pins.files)) {
       const from = join(out, file)
       const to = join(cwd, file)
