@@ -43,6 +43,7 @@ test('retired disposable preview cannot start a network', () => {
 test('preview refuses testnet, retired compilation and unexpected options', () => {
   for (const [args, network] of [
     [['--direct'], 'test'],
+    [['--direct'], ''],
     [['--test', 'file.json'], 'test'],
     [['--direct', 'other'], 'dev'],
     [['--test'], 'test'],
@@ -58,6 +59,12 @@ test('preview refuses testnet, retired compilation and unexpected options', () =
 })
 
 test('current DEV preview refuses options that create another world or sign demo actions', () => {
+  const override = spawnSync(process.execPath, ['scripts/preview-client.mjs', '--direct'], {
+    encoding: 'utf8',
+    env: { ...process.env, VARA_NETWORK: 'dev', VARA_WORLD: 'retired' },
+  })
+  assert.equal(override.status, 1)
+  assert.match(override.stderr, /only local DEV/)
   for (const key of ['MAW_DIRECT_ALT', 'MAW_DIRECT_DEMO']) {
     const result = spawnSync(process.execPath, ['scripts/preview-client.mjs', '--direct'], {
       encoding: 'utf8',

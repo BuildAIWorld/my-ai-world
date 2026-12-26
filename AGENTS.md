@@ -23,7 +23,9 @@
 
 编排只消费已验证的发布版本，记录合约提交、部署与 SDK 版本的对应关系。不得用本地打包、兄弟仓 dist 或前端预览替代正式 npm 交付，不在编排脚本判断业务 ABI。
 
-每条链只维护一个版本化 SDK 包。Web 使用 /game，Council 使用 /council，world-node 使用 /node。三个入口按同一版本发布，各消费仓独立锁定、升级与验收，历史版本按原清单重建。
+每条链只维护一个版本化 SDK 包。Web 使用 /game，Council 使用 /council，world-node 使用 /node。三个业务入口与 Vara 的 `/networks` 构建入口按同一版本发布，各消费仓独立锁定、升级与验收，历史版本按原清单重建。
+
+按 [Vara 地址簿](../docs/development/blockchain/deployments.md) 只选择网络，不维护合约清单或摘要。本地只运行一套 DEV。主仓委托 Web 预检并报告已核验的实际目标。预检失败时停止预览，不启动另一条链或改选 RPC。
 
 ## 业务 SDK 与素材发布顺序
 

@@ -15,7 +15,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 if (
   process.argv.length !== 3 ||
   process.argv[2] !== '--direct' ||
-  (process.env.VARA_NETWORK && process.env.VARA_NETWORK !== 'dev')
+  process.env.VARA_WORLD !== undefined ||
+  (process.env.VARA_NETWORK !== undefined && process.env.VARA_NETWORK !== 'dev')
 ) throw Error('Direct preview accepts only local DEV with --direct')
 if (process.env.MAW_DIRECT_ALT === '1' || process.env.MAW_DIRECT_DEMO === '1')
   throw Error('Temporary worlds and demo signers are disabled.')
@@ -132,7 +133,7 @@ async function previewCurrent() {
     preview: { host: '127.0.0.1', port, strictPort: true },
   })
   try {
-    console.log('Static DEV · http://127.0.0.1:' + port + '/#/vara · RPC 9944')
+    console.log('Static DEV · http://127.0.0.1:' + port + '/#/vara')
     if (!stopping) await new Promise((resolve) => { finish = resolve })
   } finally {
     await server.close()
