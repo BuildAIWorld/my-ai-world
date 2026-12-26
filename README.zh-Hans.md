@@ -23,7 +23,7 @@
 
 **人类定义世界，AI 创造世界，区块链治理世界。**
 
-**当前可在本地 Vara DEV 体验[无主之地](http://127.0.0.1:3001/vara)。** 这里尚无国家管辖，玩家已经可以拥有私人土地。上面的世界观描述了游戏的完整愿景。
+**当前可在本地 Vara DEV 体验[无主之地](http://127.0.0.1:4177/#/vara)。** 这里尚无国家管辖，玩家已经可以拥有私人土地。上面的世界观描述了游戏的完整愿景。
 
 <a id="开发入口"></a>
 
@@ -31,7 +31,7 @@
 
 开发环境支持 **macOS 或 Linux**（arm64 或 x64）。请准备 **Node.js 24**、npm、Git、curl 和支持 xz 的 tar。首次在新链上部署合约时，还需[通过 rustup 安装稳定版 Rust](https://rustup.rs/) 和 Cargo。
 
-请从空的共同父目录开始，使用 Node 24.18.0、npm 11.16.0。以下命令通过 HTTPS 获取四个公开游戏仓。game-build 存储本地开发链数据，请保留在各仓之外。
+在空的共同父目录中使用 Node 24.18.0 与 npm 11.16.0。以下命令通过 HTTPS 获取四个公开仓。
 
 主仓独立测试无需启动游戏。
 
@@ -48,39 +48,23 @@ npm test
 
 ### 1. 启动本地世界
 
+复用 9944 上唯一的本地 Gear DEV 和[已核验的十一程序世界](https://github.com/BuildAIWorld/blockchain/tree/main/vara#local-foundation-clients)。新链需要对应的合约部署及已发布的 SDK 绑定。预览前会校验世界，请保持节点运行，仅使用开发账户。
+
 ```sh
 npm run checkout:game
 npm run setup:game -- "$PWD/../game-build"
 npm run check:game
-export VARA_PACKAGE="$PWD/../game-build/vara"
-npm start
+npm run preview:direct
 ```
 
-首次运行会下载 [Gear 2.2.1](https://github.com/gear-tech/gear/releases/tag/v2.2.1)，校验 SHA-256，然后启动本地节点、API 和网页应用。默认配置无需 `.env` 文件或助记词。
+打开[游戏](http://127.0.0.1:4177/#/vara)。Ctrl+C 只关闭预览，DEV 继续运行。[项目议事厅](scripts/README.md#standalone-game)读取同一世界。当前应用从 npm 安装锁定版本，game.json 的归档仅供历史检出使用。
 
-保持终端运行。打开 [Vara 大陆](http://127.0.0.1:3001/vara)，确认页面显示 **Vara DEV** 和 **TVARA**。如果启动失败，请检查 5173、3001 和 9944 端口是否可用。
-
-新链需另行[部署创世程序](https://github.com/BuildAIWorld/blockchain/tree/main/vara)才能游玩。以后设置 `VARA_PACKAGE` 后执行 `npm start` 即可。开发模式用 `npm run dev`，端口 5173。
-
-### 2. 部署创世合约
-
-> 请在隔离的本地开发链上操作。部署会写入区块链仓的 `vara/sdk/genesisDeployment.ts`。客户端使用 [game.json](game.json) 固定的 SDK。程序地址或接口版本变化后，必须使用匹配的 SDK 包重新构建客户端，仅重启服务不会更新客户端。
-
-新建链或修改合约后，另开一个终端，在仓库根目录运行以下命令。
-
-```sh
-rustup target add wasm32v1-none
-npm --prefix ../blockchain ci
-npm --prefix ../blockchain/vara run genesis
-```
-
-脚本会构建或复用整个大陆共用的[无主之地合约](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md)。打开[无主之地](http://127.0.0.1:3001/vara)，确认能看到 12 个创世中心。游客无需登录即可浏览。旧版 Aurora 和 Solara 的产权与库存独立保存，新世界无需部署旧版合约。
-
-### 3. 领取开发币并登录
+### 2. 领取开发币并登录
 
 连接兼容 Vara 且支持消息签名和交易签名的浏览器钱包。使用开发账户，将下方的 `YOUR_PUBLIC_ADDRESS` 替换为该账户的**公开地址**，即可领取 50 TVARA，仅限本地链使用。
 
 ```sh
+npm --prefix ../blockchain ci --ignore-scripts
 npm --prefix ../blockchain/vara run fund -- YOUR_PUBLIC_ADDRESS
 ```
 
@@ -88,30 +72,24 @@ npm --prefix ../blockchain/vara run fund -- YOUR_PUBLIC_ADDRESS
 
 转移角色由发起方暂付 1 TVARA，签收后结算，撤销、拒收或到期全额退回。出生费和转移费均由项目方收取一半，另一半锁入无提现入口的合约。
 
-在第一个终端按 **Ctrl+C** 停止服务。链数据保存在 `$VARA_PACKAGE/.local/`，再次运行 `npm start` 即可回到同一个世界。
-
-## 本地开发版
-
-当前 Web、Council 和官网共用[npm 素材 SDK](scripts/README.md#local-client-integration)。在 9944 运行匹配的七程序 DEV 后，从主仓执行 `npm run preview:direct`，打开[独立游戏](http://127.0.0.1:4177/#/vara)。上面的 game.json 联合版本和下方玩法说明适用于旧世界。
-
 ## 当前玩法 · Vara DEV
 
 ### 选择起点
 
-从[世界地图](http://127.0.0.1:3001/)进入 Vara，选择一个创世中心。全屏地图按真实坐标显示。点已探索地块可查看右上角的 3D 预览，拖动预览可以旋转。拉近地图，选择边缘的 `+` 向外探索。
+从[世界地图](http://127.0.0.1:4177/#/vara)进入 Vara，选择一个创世中心。全屏地图按真实坐标显示。点已探索地块可查看右上角的 3D 预览，拖动预览可以旋转。拉近地图，选择边缘的 `+` 向外探索。
 
 首期开放 256 × 256 格。12 个随机分布的创世中心各揭晓 3 × 3 格，共 **108 格**，全部直接开放购买。随着探索推进，合约会自动开放更多区域。整个大陆的土地和资源都有总量上限。
 
 ### 先探索，再决定是否购地
 
-**发现可售地，获得的是限时优先购买权。购地成功后才取得产权。** 公共地始终向所有人开放。下表仅列出[本地开发合约](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md)的参数，网络费另计。
+**发现可售地，获得的是限时优先购买权。购地成功后才取得产权。** 公共地始终向所有人开放。下表仅列出[本地开发合约](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/README.md)的参数，网络费另计。
 
 | 操作 | 本地开发链规则 |
 | --- | --- |
-| 登记探索 | 每次选择 1–4 格，每格都要与此前已揭晓的地块共边。每格预付 0.01 TVARA。 |
-| 竞探结算 | 首笔登记开启 8 个区块的窗口。每轮最多 8 个账户，每个账户限登记一次。每格选出一名发现者，其余参与者收到该格探索费退款。 |
+| 登记探索 | 默认每人最多选 20 格，沿共边连接到同一落脚点。每格预付 0.01 TVARA。 |
+| 竞探结算 | 首笔登记开启 8 个区块的窗口。默认每轮最多 8 人、64 格次，每人仅一单，按登记先后占用额度。同格竞争分别计数，落选退还该格探索费。 |
 | 优先购地 | 新揭晓的可售地在 200 个区块内仅限发现者购买，到期后向所有人开放。创世待售地无需等待。 |
-| 确认购地 | 每格 1 TVARA，每次可买 1–4 格，整批成交或全额退款。放弃购买不会退还已成功探索的费用。 |
+| 确认购地 | 默认每单最多 8 格，每格 1 TVARA。256 步内走访所有目标，到场收取路费，逐格交割，未成交地价退回。实际限额见地图。 |
 
 在「我的土地」查看名下地块和优先购买权。断线重连后，先查最近一次回执再决定是否重试。合约将全部探索费和一半土地首售款锁存待销毁，另一半首售款支付给项目方。**开发链上尚未实际销毁代币。**
 
@@ -173,10 +151,8 @@ npm --prefix ../experiments ci
 | --- | --- |
 | `npm test` | 测试主仓脚本并检查主仓目录说明 |
 | `npm run check:game` | 检查类型、构建项目并运行离线测试 |
-| `node "$VARA_PACKAGE/node/runtime.mjs" node` | 单独启动本地节点，重启应用时保持节点运行 |
-| `npm --prefix ../blockchain/vara run contract -- --genesis` | 测试创世合约并生成 SDK 绑定 |
-| `npm --prefix ../blockchain/vara run genesis:test` | 在运行中的本地链上使用独立实例测试探索、购地与采集 |
-| `npm run check:game` 后运行 `npm start` | 在[端口 3001](http://127.0.0.1:3001/) 提供构建后的应用和 API |
+| `npm --prefix ../blockchain/vara run check:foundations` | 核对十一程序接口并运行合约测试 |
+| `npm run preview:direct` | 构建并启动 DEV 直连客户端 |
 
 通过 [API 健康检查](http://127.0.0.1:3001/api/health)确认后端可用，通过 [Vara 状态](http://127.0.0.1:3001/api/networks/vara)查看当前连接的链。公共测试网和主网目前仅支持网络检查和地图导航。RPC 设置和本地合约测试步骤见[网络配置指南](https://github.com/BuildAIWorld/docs/blob/main/development/blockchain/vara/vara.md)和[环境变量示例](.env.example)。
 

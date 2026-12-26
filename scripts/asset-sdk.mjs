@@ -23,6 +23,15 @@ export function usesLegacyArchives(pkg, files) {
   return true
 }
 
-export function checkConsumer(pkg, lock) {
-  for (const name of ['assets', 'vara', 'game-core', 'protocol']) checkRegistrySDK(pkg, lock, name)
+export function checkConsumer(pkg, lock, expected) {
+  const entries = {}
+  for (const name of ['assets', 'vara', 'game-core', 'protocol']) {
+    checkRegistrySDK(pkg, lock, name)
+    const entry = lock.packages['node_modules/@myaiworld/' + name]
+    if (expected && (expected[name]?.version !== entry.version ||
+      expected[name].integrity !== entry.integrity))
+      throw Error('Mismatched consumer SDK for ' + name)
+    entries[name] = entry
+  }
+  return entries
 }

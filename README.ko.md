@@ -23,7 +23,7 @@
 
 **인간이 세계를 정의하고, AI가 세계를 만들며, 블록체인이 세계를 다스립니다.**
 
-**현재 로컬 Vara DEV에서 [무주지](http://127.0.0.1:3001/vara)를 체험할 수 있습니다.** 아직 어느 국가의 관할에도 속하지 않지만 개인이 토지를 소유할 수 있습니다. 위 세계관은 게임이 지향하는 미래의 모습입니다.
+**현재 로컬 Vara DEV에서 [무주지](http://127.0.0.1:4177/#/vara)를 체험할 수 있습니다.** 아직 어느 국가의 관할에도 속하지 않지만 개인이 토지를 소유할 수 있습니다. 위 세계관은 게임이 지향하는 미래의 모습입니다.
 
 <a id="개발-시작하기"></a>
 
@@ -31,7 +31,7 @@
 
 **macOS 또는 Linux**(arm64, x64)에서 **Node.js 24**, npm, Git, curl, xz를 지원하는 tar를 준비하세요. 새 체인에 컨트랙트를 배포하려면 [rustup으로 안정 버전의 Rust](https://rustup.rs/)와 Cargo도 설치하세요.
 
-빈 상위 폴더에서 Node 24.18.0과 npm 11.16.0을 사용하세요. 아래 명령은 HTTPS로 공개 저장소 네 개를 가져옵니다. 로컬 체인 데이터를 저장하는 game-build는 보관하세요.
+빈 상위 디렉터리에서 Node 24.18.0과 npm 11.16.0을 사용하세요. 다음 명령은 공개 저장소 네 개를 HTTPS로 가져옵니다.
 
 게임을 실행하지 않고 메인 저장소를 테스트할 수 있습니다.
 
@@ -48,39 +48,23 @@ npm test
 
 ### 1. 로컬에서 월드 실행하기
 
+9944에서 실행 중인 단일 로컬 Gear DEV와 [검증된 프로그램 11개](https://github.com/BuildAIWorld/blockchain/tree/main/vara#local-foundation-clients)를 사용합니다. 새 체인에는 해당 계약 배포와 공개된 SDK 바인딩이 필요합니다. 미리보기 전에 월드를 확인합니다. 노드를 계속 실행하고 개발 계정만 사용하세요.
+
 ```sh
 npm run checkout:game
 npm run setup:game -- "$PWD/../game-build"
 npm run check:game
-export VARA_PACKAGE="$PWD/../game-build/vara"
-npm start
+npm run preview:direct
 ```
 
-처음 실행하면 [Gear 2.2.1](https://github.com/gear-tech/gear/releases/tag/v2.2.1)을 다운로드하고 SHA-256 체크섬을 검증한 뒤 로컬 노드, API, 웹 앱을 시작합니다. 기본 설정에서는 `.env` 파일이나 시드 문구가 필요하지 않습니다.
+[게임](http://127.0.0.1:4177/#/vara)을 여세요. Ctrl+C로 미리보기를 닫아도 DEV는 계속 실행됩니다. [프로젝트 의회](scripts/README.md#standalone-game)는 같은 월드를 읽습니다. 현재 앱은 npm에서 고정 버전을 설치합니다. game.json의 보관 파일은 이전 버전용입니다.
 
-터미널을 실행한 채로 [Vara 대륙](http://127.0.0.1:3001/vara)을 열어 **Vara DEV**와 **TVARA**가 표시되는지 확인하세요. 시작에 실패하면 5173, 3001, 9944 포트를 사용할 수 있는지 확인하세요.
-
-새 체인에서 플레이하려면 [제네시스 프로그램 배포](https://github.com/BuildAIWorld/blockchain/tree/main/vara)가 필요합니다. 다시 시작할 때는 `VARA_PACKAGE`를 설정하고 `npm start`를 실행하세요. 개발 모드는 `npm run dev`로 실행하며 포트 5173을 사용합니다.
-
-### 2. 창세 컨트랙트 배포하기
-
-> 격리된 로컬 개발 체인을 사용하세요. 배포하면 blockchain 저장소의 `vara/sdk/genesisDeployment.ts`가 갱신됩니다. 클라이언트는 [game.json](game.json)에 고정된 SDK를 사용합니다. 주소나 인터페이스 버전이 바뀌면 해당 SDK 패키지로 클라이언트를 다시 빌드해야 합니다. 서버 재시작만으로는 반영되지 않습니다.
-
-체인을 새로 만들었거나 컨트랙트를 변경했다면 다른 터미널을 열고 저장소 루트에서 다음 명령을 실행하세요.
-
-```sh
-rustup target add wasm32v1-none
-npm --prefix ../blockchain ci
-npm --prefix ../blockchain/vara run genesis
-```
-
-대륙 전체에서 사용하는 [무주지 컨트랙트](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md)를 빌드하고, 일치하는 배포본이 있으면 재사용합니다. [무주지](http://127.0.0.1:3001/vara)에 접속해 창세 거점 12곳을 확인하세요. 로그인 없이도 둘러볼 수 있습니다. 이전 버전의 Aurora와 Solara는 소유권과 보유 자원을 별도로 관리하며, 새 월드에서는 이전 컨트랙트를 배포할 필요가 없습니다.
-
-### 3. 개발용 토큰을 받고 로그인하기
+### 2. 개발용 토큰을 받고 로그인하기
 
 메시지와 트랜잭션에 모두 서명할 수 있는 Vara 호환 브라우저 지갑을 연결하세요. 아래의 `YOUR_PUBLIC_ADDRESS`를 개발용 계정의 **공개 주소**로 바꾸고 실행하면 로컬 체인에서 사용할 수 있는 50 TVARA를 받습니다.
 
 ```sh
+npm --prefix ../blockchain ci --ignore-scripts
 npm --prefix ../blockchain/vara run fund -- YOUR_PUBLIC_ADDRESS
 ```
 
@@ -88,30 +72,24 @@ npm --prefix ../blockchain/vara run fund -- YOUR_PUBLIC_ADDRESS
 
 캐릭터 이전 시 발신자가 1 TVARA를 예치합니다. 수락 시 정산되며 취소, 거절 또는 만료 시 전액 반환됩니다. 출생 및 이전 비용의 절반은 프로젝트에 지급하고 나머지는 인출 기능이 없는 계약에 잠급니다.
 
-첫 번째 터미널에서 **Ctrl+C**를 누르면 서비스가 중지됩니다. 체인 데이터는 `$VARA_PACKAGE/.local/`에 저장되므로 `npm start`를 다시 실행하면 같은 월드로 돌아갈 수 있습니다.
-
-## 로컬 개발 버전
-
-Web, Council, 공식 사이트는 [npm 에셋 SDK](scripts/README.md#local-client-integration)를 공유합니다. 9944에서 호환되는 7개 프로그램의 DEV를 실행하세요. 메인 저장소에서 `npm run preview:direct`를 실행한 뒤 [게임](http://127.0.0.1:4177/#/vara)을 여세요. game.json 구성과 아래 플레이 방법은 이전 월드용입니다.
-
 ## Vara DEV 플레이 방법
 
 ### 출발지 선택하기
 
-[세계 지도](http://127.0.0.1:3001/)에서 Vara에 들어가 창세 거점을 선택하세요. 지도는 실제 좌표를 표시합니다. 탐험한 땅을 누르면 오른쪽 위에 회전 가능한 3D 미리보기가 열립니다. 지도를 확대하고 가장자리의 `+`를 눌러 탐험하세요.
+[세계 지도](http://127.0.0.1:4177/#/vara)에서 Vara에 들어가 창세 거점을 선택하세요. 지도는 실제 좌표를 표시합니다. 탐험한 땅을 누르면 오른쪽 위에 회전 가능한 3D 미리보기가 열립니다. 지도를 확대하고 가장자리의 `+`를 눌러 탐험하세요.
 
 처음 열리는 지역은 256 × 256칸입니다. 무작위로 배치된 창세 거점 12곳에서 각각 3 × 3칸씩 총 **108칸**을 처음부터 구매할 수 있습니다. 탐험이 진행되면 컨트랙트가 새 지역을 엽니다. 대륙 전체의 토지와 자원 총량에는 상한이 있습니다.
 
 ### 먼저 탐험하고 구매 결정하기
 
-**판매 가능한 땅을 발견하면 일정 기간 우선 구매권을 받습니다. 소유권은 구매가 완료된 뒤에 생깁니다.** 공유지는 누구나 이용할 수 있습니다. 아래 수치는 [로컬 개발용 컨트랙트](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md)에만 적용되며 네트워크 수수료는 별도입니다.
+**판매 가능한 땅을 발견하면 일정 기간 우선 구매권을 받습니다. 소유권은 구매가 완료된 뒤에 생깁니다.** 공유지는 누구나 이용할 수 있습니다. 아래 수치는 [로컬 개발용 컨트랙트](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/README.md)에만 적용되며 네트워크 수수료는 별도입니다.
 
 | 행동 | 로컬 개발 체인 규칙 |
 | --- | --- |
-| 탐험 신청 | 이미 공개된 땅과 변을 공유하는 1~4칸을 선택합니다. 칸당 0.01 TVARA를 선납합니다. |
-| 라운드 정산 | 첫 신청부터 8블록 동안 최대 8개 계정이 한 번씩 참가합니다. 칸마다 발견자 한 명을 선정하고 나머지 참가자에게는 해당 칸의 탐험 비용을 환불합니다. |
+| 탐험 신청 | 기본 설정에서는 같은 도착 지점에서 변으로 연결되는 최대 20칸을 선택하고 칸당 0.01 TVARA를 선납합니다. |
+| 라운드 정산 | 첫 신청 후 8블록 동안 기본 최대 8명이 한 번씩 선착순으로 총 64칸까지 신청합니다. 같은 칸에 대한 신청도 각각 계산하며 탈락한 칸의 비용은 환불합니다. |
 | 우선 구매 | 새로 발견한 판매 가능 토지는 200블록 동안 발견자만 구매할 수 있습니다. 이후에는 누구나 살 수 있습니다. 창세 거점의 땅은 바로 구매할 수 있습니다. |
-| 구매 확정 | 칸당 1 TVARA로 한 번에 1~4칸을 구매합니다. 전체 거래가 성사되거나 전액 환불됩니다. 구매하지 않아도 발견에 성공한 칸의 탐험 비용은 돌려받지 못합니다. |
+| 구매 확정 | 기본적으로 한 번에 최대 8칸, 칸당 1 TVARA입니다. 256걸음 이내에 모든 목표를 방문합니다. 도착 후 이동비를 부과하고 미체결 토지 대금은 환불합니다. 현재 한도는 지도에서 확인하세요. |
 
 ‘내 토지’에서 보유 토지와 우선 구매권을 확인하세요. 재접속한 뒤에는 다시 신청하기 전에 최근 거래 내역을 확인하세요. 컨트랙트는 탐험 비용 전액과 토지 최초 판매 대금의 절반을 소각 예정분으로 보관합니다. 나머지 절반은 프로젝트에 지급합니다. **DEV에서는 아직 토큰을 소각하지 않습니다.**
 
@@ -160,10 +138,8 @@ Vara에서는 여권 발급비, 탐험 비용, 네트워크 수수료를 기본 
 | [experiments](https://github.com/BuildAIWorld/experiments/blob/main/README.md) · `npm --prefix ../experiments run world` | 시뮬레이션과 프로토타입의 독립 실행, 테스트 및 빌드 |
 | `npm test` | 메인 저장소의 스크립트와 디렉터리 안내서 검사 |
 | `npm run check:game` | 타입 검사, 빌드 및 오프라인 테스트 실행 |
-| `node "$VARA_PACKAGE/node/runtime.mjs" node` | 앱을 다시 시작해도 로컬 노드를 계속 실행 |
-| `npm --prefix ../blockchain/vara run contract -- --genesis` | 창세 컨트랙트 테스트 및 SDK 바인딩 생성 |
-| `npm --prefix ../blockchain/vara run genesis:test` | 실행 중인 로컬 체인에서 별도 인스턴스로 탐험, 구매, 채집 테스트 |
-| `npm run check:game` 후 `npm start` | [3001번 포트](http://127.0.0.1:3001/)에서 빌드된 앱과 API 제공 |
+| `npm --prefix ../blockchain/vara run check:foundations` | 프로그램 11개의 인터페이스 확인 및 계약 테스트 |
+| `npm run preview:direct` | DEV 직접 연결 클라이언트 빌드 및 실행 |
 
 [API 상태 확인](http://127.0.0.1:3001/api/health)으로 백엔드가 작동하는지 확인하고 [Vara 상태](http://127.0.0.1:3001/api/networks/vara)에서 연결된 체인 정보를 확인하세요. 공개 테스트넷과 메인넷은 현재 네트워크 확인과 지도 탐색만 지원합니다. RPC 설정과 로컬 컨트랙트 테스트 방법은 [네트워크 설정 가이드](https://github.com/BuildAIWorld/docs/blob/main/development/blockchain/vara/vara.md)와 [환경 변수 예시](.env.example)를 참고하세요.
 

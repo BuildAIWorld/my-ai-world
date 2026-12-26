@@ -23,13 +23,13 @@
 
 **Humans define the world. AI creates it. Blockchain governs it.**
 
-**Playable today on local Vara DEV.** The [Unclaimed Lands](http://127.0.0.1:3001/vara) have no national government. Individual plots can still be privately owned. The four principles above describe our vision for the full game.
+**Playable today on local Vara DEV.** The [Unclaimed Lands](http://127.0.0.1:4177/#/vara) have no national government. Individual plots can still be privately owned. The four principles above describe our vision for the full game.
 
 ## Quick start
 
 Use **macOS or Linux** on arm64 or x64 with **Node.js 24**, npm, Git, curl, and tar with xz support. To deploy the contracts on a fresh chain, install [stable Rust with rustup](https://rustup.rs/) and Cargo.
 
-Use a fresh parent directory, Node 24.18.0 and npm 11.16.0. The commands below fetch the four public game repositories over HTTPS. Keep game-build outside the checkouts. It stores the local development chain.
+Start in a fresh parent directory with Node 24.18.0 and npm 11.16.0. Checkout fetches four public repositories over HTTPS.
 
 ```sh
 git clone https://github.com/BuildAIWorld/my-ai-world.git
@@ -44,39 +44,23 @@ npm test
 
 ### 1. Start the local world
 
+Use the existing local Gear DEV on 9944 with the [reviewed eleven-program world](https://github.com/BuildAIWorld/blockchain/tree/main/vara#local-foundation-clients). A fresh chain will need a matching deployment and a published SDK binding. The preview verifies the world before opening. Keep the node running and use development accounts only.
+
 ```sh
 npm run checkout:game
 npm run setup:game -- "$PWD/../game-build"
 npm run check:game
-export VARA_PACKAGE="$PWD/../game-build/vara"
-npm start
+npm run preview:direct
 ```
 
-The first run downloads [Gear 2.2.1](https://github.com/gear-tech/gear/releases/tag/v2.2.1), verifies its SHA-256 checksum, and starts a local node, API, and web app. The default setup needs no `.env` file or seed phrase.
+Open [the game](http://127.0.0.1:4177/#/vara). Ctrl+C closes the preview and leaves DEV running. [Project Council](scripts/README.md#standalone-game) reads the same world. Current applications install locked npm packages. The archives in game.json belong to older checkouts.
 
-Leave this terminal running. Open [Vara](http://127.0.0.1:3001/vara) and check for **Vara DEV** and **TVARA**. If startup fails, check that ports 5173, 3001, and 9944 are available.
-
-A fresh chain needs a separate [genesis deployment](https://github.com/BuildAIWorld/blockchain/tree/main/vara) for gameplay. On later starts set `VARA_PACKAGE` and run `npm start`. For Vite development use `npm run dev` on port 5173.
-
-### 2. Deploy the genesis contract
-
-> Use a disposable local chain. Deployment writes `vara/sdk/genesisDeployment.ts` in the blockchain checkout. The client uses the SDK pinned in [game.json](game.json). A new address or interface version requires a matching SDK package and client build. Restarting the server alone will not update the client.
-
-In a second terminal, run these commands from the repository root on a fresh chain or after changing contracts.
-
-```sh
-rustup target add wasm32v1-none
-npm --prefix ../blockchain ci
-npm --prefix ../blockchain/vara run genesis
-```
-
-This builds or reuses the [Wilderness program](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md) for the whole continent. Open [Unclaimed Lands](http://127.0.0.1:3001/vara) and look for 12 origins. You can browse as a guest. The old Aurora and Solara programs have separate inventories and ownership records. They are not required for this world.
-
-### 3. Fund a player and sign in
+### 2. Fund a player and sign in
 
 Connect a Vara-compatible browser wallet that supports message and transaction signing. Use a development account and replace the placeholder below with its **public address** to receive 50 local TVARA.
 
 ```sh
+npm --prefix ../blockchain ci --ignore-scripts
 npm --prefix ../blockchain/vara run fund -- YOUR_PUBLIC_ADDRESS
 ```
 
@@ -84,34 +68,24 @@ Sign the free login message. Your wallet address identifies you on this chain. R
 
 The sender deposits 1 TVARA to transfer a character. The fee settles on acceptance and returns in full on cancellation, refusal or expiry. The project receives half of each successful birth or transfer fee. The other half is locked in a contract without withdrawals.
 
-Press **Ctrl+C** in the first terminal to stop the services. Chain data persists in `$VARA_PACKAGE/.local/`. Run `npm start` to return to the same world.
-
-## Standalone Vara game
-
-Run `npm run preview:direct` with the existing DEV node on port 9944 to serve the game at [127.0.0.1:4177](http://127.0.0.1:4177/#/vara). Players see the confirmed locations of residents and can sign public messages on their current plot. See [dependencies and local ports](scripts/README.md#standalone-game).
-
-## Local development client
-
-Web, Council and the website install the [Assets SDK](scripts/README.md#local-client-integration) from npm using their own lockfiles. The game.json stack and the instructions below describe the earlier world.
-
 ## How to play on Vara DEV
 
 ### Find a starting point
 
-Open [the world map](http://127.0.0.1:3001/), enter Vara, and choose an origin. The map shows real coordinates. Select a revealed plot for a rotatable 3D preview. Zoom in and choose a `+` along the frontier to explore.
+Open [the world map](http://127.0.0.1:4177/#/vara), enter Vara, and choose an origin. The map shows real coordinates. Select a revealed plot for a rotatable 3D preview. Zoom in and choose a `+` along the frontier to explore.
 
 The first area spans 256 × 256 plots. Each of 12 randomly placed origins reveals a 3 × 3 patch, so **108 plots** start out for sale. The contract opens more regions as players explore. Land and resources have fixed limits across the continent.
 
 ### Explore, then decide whether to buy
 
-**If you discover a plot for sale, you get the first chance to buy it. Ownership starts when the purchase is confirmed.** Public land stays open to everyone. The following values apply to the [local DEV contract](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md) only. Network fees are separate.
+**If you discover a plot for sale, you get the first chance to buy it. Ownership starts when the purchase is confirmed.** Public land stays open to everyone. The following values apply to the [local DEV contract](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/README.md) only. Network fees are separate.
 
 | Action | Rules on local DEV |
 | --- | --- |
-| Explore | Select 1–4 plots. Each must share an edge with previously revealed land. Pay 0.01 TVARA per plot upfront. |
-| Settle a round | The first entry starts an 8-block window. Up to 8 accounts can enter once each. Each plot has one discoverer. Other entrants get that plot’s fee back. |
+| Explore | By default select up to 20 plots connected by shared edges to a common landing. Prepay 0.01 TVARA per plot. |
+| Settle a round | The first entry opens an 8-block window. By default 8 residents share 64 entries in registration order. Each enters once. Each bid counts separately and losing bids are refunded. |
 | Buy land | A newly discovered plot for sale is reserved for its discoverer for 200 blocks. After that, anyone can buy it. Starting plots are open immediately. |
-| Confirm a purchase | Pay 1 TVARA per plot for 1–4 plots. The entire purchase succeeds or the payment is refunded. Skipping a purchase does not refund a successful discovery. |
+| Confirm a purchase | The default is up to 8 plots at 1 TVARA each. Visit all targets within 256 steps. After arrival the fare is due and each unsold plot is refunded. Check live limits on the map. |
 
 **My land** lists your holdings and purchase rights. After reconnecting, check the latest receipt before resubmitting. The contract locks all exploration fees and half of first-sale proceeds for a future burn. The other half goes to the project. **No tokens are burned in DEV.**
 
@@ -161,10 +135,8 @@ Read [AGENTS.md](AGENTS.md) and the README covering the target module before edi
 | --- | --- |
 | `npm test` | Test the workspace scripts and check this repository’s directory guides |
 | `npm run check:game` | Type-check, build, and run offline tests |
-| `node "$VARA_PACKAGE/node/runtime.mjs" node` | Keep a local node running across app restarts |
-| `npm --prefix ../blockchain/vara run contract -- --genesis` | Test the genesis contract and generate SDK bindings |
-| `npm --prefix ../blockchain/vara run genesis:test` | Test exploration, purchases, and gathering on an isolated instance on a running local chain |
-| `npm run check:game` then `npm start` | Serve the built app and API on [port 3001](http://127.0.0.1:3001/) |
+| `npm --prefix ../blockchain/vara run check:foundations` | Verify the eleven contract interfaces and run their tests |
+| `npm run preview:direct` | Build and serve the direct DEV client |
 
 Use [API health](http://127.0.0.1:3001/api/health) to check the world node and [Vara status](http://127.0.0.1:3001/api/networks/vara) to inspect the connected chain. Public testnet and mainnet support network checks and navigation only. See the [network setup guide](https://github.com/BuildAIWorld/docs/blob/main/development/blockchain/vara/vara.md) and [environment example](.env.example) for RPC settings and local contract tests.
 

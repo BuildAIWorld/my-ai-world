@@ -5,11 +5,9 @@ import { checkConsumer, checkRegistrySDK, usesLegacyArchives } from './asset-sdk
 import test from 'node:test'
 import pins from '../game.json' with { type: 'json' }
 
-import revisions from '../repositories.json' with { type: 'json' }
-
-test('local packages and runtime have fixed digests', () => {
-  assert.equal(pins.assets, revisions.assets)
-  assert.equal(pins.blockchain, revisions.blockchain)
+test('historical package and runtime inputs remain independent of current npm checkouts', () => {
+  assert.equal(pins.assets, '9190f96f1e0153ae5e60676b67558c1915ef5e92')
+  assert.equal(pins.blockchain, 'd38025c50d7b9bd95224a93b784d97a9f55ed4e1')
   assert.match(pins.blockchain, /^[a-f0-9]{40}$/)
   assert.deepEqual(Object.keys(pins.files).sort(), [
     'myaiworld-assets-0.2.0.tgz',
@@ -111,7 +109,18 @@ test('current Web and World Node use npm, only historical pairs use game archive
   }
   const legacy = () => usesLegacyArchives({ dependencies }, pins.files)
   assert.equal(legacy(), false)
-  checkConsumer({ dependencies }, { packages })
+  const reference = checkConsumer({ dependencies }, { packages })
+  const other = structuredClone(packages)
+  checkConsumer({ dependencies }, { packages: other }, reference)
+  other['node_modules/@myaiworld/vara'].integrity =
+    'sha512-' + createHash('sha512').update('other').digest('base64')
+  assert.throws(() => checkConsumer({ dependencies }, { packages: other }, reference), /Mismatched/)
+  other['node_modules/@myaiworld/vara'] = { ...reference.vara }
+  const core = other['node_modules/@myaiworld/game-core']
+  core.version = '1.0.2'
+  core.resolved = core.resolved.replace('1.0.1', core.version)
+  const different = { ...dependencies, '@myaiworld/game-core': core.version }
+  assert.throws(() => checkConsumer({ dependencies: different }, { packages: other }, reference), /Mismatched/)
   delete packages['node_modules/@myaiworld/protocol']
   assert.throws(() => checkConsumer({ dependencies }, { packages }), /protocol/)
   dependencies['@myaiworld/assets'] = 'file:myaiworld-assets-0.2.0.tgz'
