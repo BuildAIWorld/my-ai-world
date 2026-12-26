@@ -92,7 +92,7 @@ Run `npm run preview:direct` with the existing DEV node on port 9944 to serve th
 
 ## Local development client
 
-The current Web, Council and website builds share the local Assets SDK. Prepare the [locked package](scripts/README.md#local-client-integration) before installing dependencies. The game.json stack and the instructions below describe the earlier world.
+Web, Council and the website install the [Assets SDK](scripts/README.md#local-client-integration) from npm using their own lockfiles. The game.json stack and the instructions below describe the earlier world.
 
 ## How to play on Vara DEV
 

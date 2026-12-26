@@ -24,7 +24,7 @@
 
 Use Node 24. Put assets, world-node and web next to this checkout. The game pins in [game.json](../game.json) identify the local inputs independently of the published repository manifest. Use a trusted external artifact directory. Do not commit the archives.
 
-1. Use the [rebuild command](#rebuild-the-private-packages) to normalize archive permissions. Check that its archive and the prepared Vara archive match the SHA-256 values in game.json. Copy both into world-node. For current Web use the [client build](#local-client-integration). Current Web uses the registry Vara SDK and a locked local Assets SDK.
+1. Use the [rebuild command](#rebuild-the-private-packages) to normalize archive permissions. Check that its archive and the prepared Vara archive match the SHA-256 values in game.json. Copy both into world-node. For current Web use the [client build](#local-client-integration). Current Web uses the pinned Vara and Assets SDKs from npm.
 2. Run `npm ci` in each consumer. From this repository run `npm run check:game` to check directory guides, package hashes and all three builds and test suites. This does not start a network.
 3. Set VARA_PACKAGE to the absolute path of the prepared Vara build in the environment or a local .env. Use the runtime from the same pinned blockchain revision with node/runtime.mjs and node/gear.mjs intact. The build directory must have its own dependencies and compiled SDK. Keep it outside any public directory. The runtime can start a local development node and stores data under that package. Never clean this directory as part of an upgrade.
 4. [run.mjs](run.mjs) validates the runtime files and delegates network startup to Vara. Use `npm run dev` for Vite and the API or `npm start` to serve web/dist through the API. OFFICIAL_RESOURCES selects a separate approved data directory. See [.env.example](../.env.example).
@@ -37,7 +37,7 @@ Use Node 24.18.0 and npm 11.16.0. With assets and blockchain checked out alongsi
 
 ## Local client integration
 
-Run `npm run build:client` with Web checked out. [Client setup](client.mjs) checks the Vara registry lock and uses [the Assets SDK helper](asset-sdk.mjs) to verify the local archive against the consumer lock. It runs npm ci and checks the Web build. With installed assets dependencies, `node scripts/asset-sdk.mjs web` prepares a missing archive through npm run sdk:pack. Use council or website instead of web for the other apps. A mismatched file fails without replacement. Direct preview uses Web’s installed /node export to build, preview and install the five catalogs. The older combined stack still uses game.json.
+Run `npm run build:client` with Web checked out. [Client setup](client.mjs) checks the exact Vara and Assets versions, npm tarball URLs and SHA-512 fields with [the SDK lock validator](asset-sdk.mjs). npm ci verifies the bytes before the Web build. Council and the website install from their own lockfiles. Direct preview uses Web’s installed /node export to build, preview and install the five catalogs. The older combined stack still uses game.json.
 
 ## Standalone game
 

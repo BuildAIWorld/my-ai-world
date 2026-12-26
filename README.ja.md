@@ -92,7 +92,7 @@ npm --prefix ../blockchain/vara run fund -- YOUR_PUBLIC_ADDRESS
 
 ## ローカル開発版
 
-Web、Council、公式サイトは[ローカル素材 SDK](scripts/README.md#local-client-integration) を共有します。固定版を用意し、対応する 7 プログラムの DEV を 9944 で起動してから、メインリポジトリで `npm run preview:direct` を実行し、[ゲーム](http://127.0.0.1:4177/#/vara) を開きます。game.json の構成と以下の遊び方は旧ワールド向けです。
+Web、Council、公式サイトは[npm 素材 SDK](scripts/README.md#local-client-integration) を共有します。対応する 7 プログラムの DEV を 9944 で起動してから、メインリポジトリで `npm run preview:direct` を実行し、[ゲーム](http://127.0.0.1:4177/#/vara) を開きます。game.json の構成と以下の遊び方は旧ワールド向けです。
 
 ## Vara DEV の遊び方
 

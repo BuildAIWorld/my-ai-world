@@ -92,7 +92,7 @@ npm --prefix ../blockchain/vara run fund -- YOUR_PUBLIC_ADDRESS
 
 ## 로컬 개발 버전
 
-Web, Council, 공식 사이트는 [로컬 에셋 SDK](scripts/README.md#local-client-integration)를 공유합니다. 고정된 패키지를 준비하고 9944에서 호환되는 7개 프로그램의 DEV를 실행하세요. 메인 저장소에서 `npm run preview:direct`를 실행한 뒤 [게임](http://127.0.0.1:4177/#/vara)을 여세요. game.json 구성과 아래 플레이 방법은 이전 월드용입니다.
+Web, Council, 공식 사이트는 [npm 에셋 SDK](scripts/README.md#local-client-integration)를 공유합니다. 9944에서 호환되는 7개 프로그램의 DEV를 실행하세요. 메인 저장소에서 `npm run preview:direct`를 실행한 뒤 [게임](http://127.0.0.1:4177/#/vara)을 여세요. game.json 구성과 아래 플레이 방법은 이전 월드용입니다.
 
 ## Vara DEV 플레이 방법
 

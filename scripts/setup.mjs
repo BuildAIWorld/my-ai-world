@@ -1,4 +1,4 @@
-import { artwork, prepareArtwork } from './asset-sdk.mjs'
+import { checkRegistrySDK } from './asset-sdk.mjs'
 import { execFileSync } from 'node:child_process'
 import { copyFileSync, constants, existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -14,9 +14,11 @@ run(['scripts/prepare.mjs', out])
 for (const name of ['assets', 'world-node', 'web']) {
   const cwd = join(root, name)
   const pkg = JSON.parse(readFileSync(join(cwd, 'package.json')))
-  if (name === 'web' && pkg.dependencies['@myaiworld/assets'] === 'file:' + artwork) {
-    prepareArtwork()
-  } else if (name === 'world-node' || (name === 'web' && pkg.dependencies['@myaiworld/assets']?.startsWith('file:'))) {
+  const legacyWeb = name === 'web' && pkg.dependencies['@myaiworld/assets'] === 'file:myaiworld-assets-0.2.0.tgz'
+  if (name === 'web' && !legacyWeb) {
+    checkRegistrySDK(pkg, JSON.parse(readFileSync(join(cwd, 'package-lock.json'))), 'assets')
+  }
+  if (name === 'world-node' || legacyWeb) {
     for (const file of Object.keys(pins.files)) {
       const from = join(out, file)
       const to = join(cwd, file)

@@ -92,7 +92,7 @@ npm --prefix ../blockchain/vara run fund -- YOUR_PUBLIC_ADDRESS
 
 ## 本機開發版
 
-目前 Web、Council 和官網共用[本機素材 SDK](scripts/README.md#local-client-integration)。請先準備鎖定的素材包。在 9944 執行相符的七程式 DEV 後，從主倉執行 `npm run preview:direct`，開啟[獨立遊戲](http://127.0.0.1:4177/#/vara)。上方 game.json 聯合版本與下方玩法說明適用於舊世界。
+目前 Web、Council 和官網共用[npm 素材 SDK](scripts/README.md#local-client-integration)。在 9944 執行相符的七程式 DEV 後，從主倉執行 `npm run preview:direct`，開啟[獨立遊戲](http://127.0.0.1:4177/#/vara)。上方 game.json 聯合版本與下方玩法說明適用於舊世界。
 
 ## 目前玩法 · Vara DEV
 

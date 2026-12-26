@@ -1,9 +1,7 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { checkRegistrySDK } from './asset-sdk.mjs'
 import test from 'node:test'
 import pins from '../game.json' with { type: 'json' }
 
@@ -70,30 +68,24 @@ test('current DEV preview refuses options that create another world or sign demo
   }
 })
 
-test('local SDK checks every application lock and never replaces unexpected bytes', (t) => {
-  const root = mkdtempSync(join(tmpdir(), 'asset-lock-'))
-  t.after(() => rmSync(root, { recursive: true, force: true }))
-  const script = join(root, 'hub/scripts/asset-sdk.mjs')
-  mkdirSync(join(root, 'hub/scripts'), { recursive: true })
-  copyFileSync(new URL('asset-sdk.mjs', import.meta.url), script)
-  const run = (name) => spawnSync(process.execPath, [script, name], { encoding: 'utf8' })
-  assert.match(run('other').stderr, /Unknown SDK consumer/)
-  const file = 'myaiworld-assets-1.0.0.tgz'
-  const spec = 'file:' + file
-  const integrity = 'sha512-' + createHash('sha512').update('reviewed').digest('base64')
-  for (const name of ['web', 'council', 'website']) {
-    const dir = join(root, name)
-    mkdirSync(dir)
-    writeFileSync(join(dir, 'package.json'), JSON.stringify({ dependencies: { '@myaiworld/assets': spec } }))
-    const lock = (resolved) => writeFileSync(join(dir, 'package-lock.json'), JSON.stringify({
-      packages: { 'node_modules/@myaiworld/assets': { version: '1.0.0', resolved, integrity } },
-    }))
-    writeFileSync(join(dir, file), 'reviewed')
-    lock('file:other.tgz')
-    assert.match(run(name).stderr, /Expected the locked local Assets SDK/)
-    lock(spec)
-    assert.equal(run(name).status, 0)
-    writeFileSync(join(dir, file), 'changed')
-    assert.match(run(name).stderr, /Assets SDK mismatch/)
+test('Web SDKs require an exact npm version, registry tarball and SHA-512', () => {
+  for (const name of ['assets', 'vara']) {
+    const id = '@myaiworld/' + name
+    const pkg = { dependencies: { [id]: '1.0.0' } }
+    const entry = {
+      version: '1.0.0',
+      resolved: 'https://registry.npmjs.org/' + id + '/-/' + name + '-1.0.0.tgz',
+      integrity: 'sha512-' + createHash('sha512').update('reviewed').digest('base64'),
+    }
+    const check = (change) => checkRegistrySDK(pkg, {
+      packages: { ['node_modules/' + id]: { ...entry, ...change } },
+    }, name)
+    check({})
+    for (const change of [
+      { version: '1.0.1' }, { resolved: 'file:local.tgz' }, { integrity: 'sha512-bad' },
+      { resolved: entry.resolved.replace('registry.npmjs.org', 'example.org') },
+    ]) assert.throws(() => check(change), /pinned registry SDK/)
+    pkg.dependencies[id] = '^1.0.0'
+    assert.throws(() => check({}), /pinned registry SDK/)
   }
 })
