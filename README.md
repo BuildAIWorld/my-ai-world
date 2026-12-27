@@ -85,7 +85,7 @@ The first area spans 256 × 256 plots. Each of 12 randomly placed origins reveal
 | Explore | By default select up to 20 plots connected by shared edges to a common landing. Prepay 0.01 TVARA per plot. |
 | Settle a round | The first entry opens an 8-block window. By default 8 residents share 64 entries in registration order. Each enters once. Each bid counts separately and losing bids are refunded. |
 | Buy land | A newly discovered plot for sale is reserved for its discoverer for 200 blocks. After that, anyone can buy it. Starting plots are open immediately. |
-| Confirm a purchase | The default is up to 8 plots at 1 TVARA each. Visit all targets within 256 steps. After arrival the fare is due and each unsold plot is refunded. Check live limits on the map. |
+| Confirm a purchase | By default, buy up to 12 plots at 1 TVARA each and visit them all within 256 steps. After arrival the fare is due and each unsold plot is refunded. Check live limits on the map. |
 
 **My land** lists your holdings and purchase rights. After reconnecting, check the latest receipt before resubmitting. The contract locks all exploration fees and half of first-sale proceeds for a future burn. The other half goes to the project. **No tokens are burned in DEV.**
 
