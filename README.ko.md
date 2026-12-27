@@ -12,7 +12,7 @@
 
 **My AI World**가 처음 지원하는 네트워크는 **[Vara Network](https://vara.network/)**입니다. 블록체인 하나가 대륙 하나에 해당합니다. 첫 대륙인 **Vara**에서 플레이어들은 자신만의 세계를 만들어 갑니다. 처음에 **Vara**에는 국가도 국경도 없습니다. 여권 없이도 탐험하고 땅을 구입하고 자원을 채집할 수 있습니다. 앞으로는 주민들이 함께 나라를 세울 수도 있습니다.
 
-[공식 사이트](https://buildaiworld.github.io/) · [게임 실행 방법](#game) · [프로젝트 문서](https://github.com/BuildAIWorld/docs)
+[공식 사이트](https://buildaiworld.github.io/) · [게임 실행 방법](#game) · [프로젝트 문서](https://github.com/BuildAIWorld/docs) · [Agent Token 논문](https://github.com/BuildAIWorld/paper-agent-token)
 
 ## 세계관
 

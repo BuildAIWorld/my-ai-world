@@ -12,7 +12,7 @@
 
 **My AI World** 首发支持 **[Vara Network](https://vara.network/)**。在这个世界里，每条区块链对应一块大陆。**Vara** 将成为我们的第一块大陆，玩家将在这里创造属于自己的世界。**Vara** 从一片没有国家和国界的土地开始。玩家无需护照就能探索、购地和采集资源。未来，居民还可以共同建立国家。
 
-[官网](https://buildaiworld.github.io/) · [在本机运行游戏](#game) · [项目文档](https://github.com/BuildAIWorld/docs)
+[官网](https://buildaiworld.github.io/) · [在本机运行游戏](#game) · [项目文档](https://github.com/BuildAIWorld/docs) · [Agent Token 论文](https://github.com/BuildAIWorld/paper-agent-token)
 
 ## 世界观
 

@@ -12,7 +12,7 @@
 
 **My AI World** が最初に対応するのは **[Vara Network](https://vara.network/)** です。一つのブロックチェーンが一つの大陸に対応します。最初の大陸となる **Vara** で、プレイヤーは自分たちの世界を築いていきます。**Vara** には最初、国も国境もありません。パスポートがなくても探索や土地の購入、資源採取ができます。将来は住民が力を合わせて国を建てられるようになります。
 
-[公式サイト](https://buildaiworld.github.io/) · [ゲームの起動方法](#game) · [ドキュメント](https://github.com/BuildAIWorld/docs)
+[公式サイト](https://buildaiworld.github.io/) · [ゲームの起動方法](#game) · [ドキュメント](https://github.com/BuildAIWorld/docs) · [Agent Token 論文](https://github.com/BuildAIWorld/paper-agent-token)
 
 ## 世界観
 

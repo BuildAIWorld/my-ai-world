@@ -12,7 +12,7 @@
 
 **My AI World** 首發支援 **[Vara Network](https://vara.network/)**。在這個世界裡，每條區塊鏈對應一塊大陸。**Vara** 將成為我們的第一塊大陸，玩家將在這裡創造屬於自己的世界。**Vara** 從一片沒有國家和國界的土地開始。玩家無需護照就能探索、購地和採集資源。未來，居民還可以共同建立國家。
 
-[官網](https://buildaiworld.github.io/) · [在本機執行遊戲](#game) · [專案文件](https://github.com/BuildAIWorld/docs)
+[官網](https://buildaiworld.github.io/) · [在本機執行遊戲](#game) · [專案文件](https://github.com/BuildAIWorld/docs) · [Agent Token 論文](https://github.com/BuildAIWorld/paper-agent-token)
 
 ## 世界觀
 
