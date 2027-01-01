@@ -1,10 +1,10 @@
 {
-  "docs": "86445a8673eae1e69f4df5030fc6eb6b82276475",
-  "blockchain": "91c82436914ecc534475fb9001d77e0bd1e30e59",
-  "packages": "758f97e59a741540da9201118330a2706a686d44",
-  "council": "188c4da26b0f5596182a8fd14427c18a0c49257f",
-  "experiments": "beb4f562ea53b59836b52928d11f4790976d1af9",
-  "assets": "4c7f0a0772e8914cbf8076e97cf77922d4009565",
-  "world-node": "db890695b4285eda21e7470dd5688caf9dd3d2f3",
-  "web": "b2776d1434ba3d5a31dc5f8adcfbec2069b2fc22"
+  "docs": "e8f1201a2211649a1072af70b86e7974d21d234e",
+  "blockchain": "96fca0d38e502f0898716bf87890ba4739f648b1",
+  "packages": "f130aff278ac6f5140c1fb069704fa39c8f7005e",
+  "council": "e09a9830048af966c1c981b4ece2ade261af06a1",
+  "experiments": "b35b1123319b12e13731f8281def54b1e92f37a5",
+  "assets": "4769a935da7be53e09b494ea5e50527e3d327be9",
+  "world-node": "56ed63ba61e7da9e8f9848ac4b7ce00f95c0caf7",
+  "web": "820c048543612c6edb1dbee3e4858110cfccf6a0"
 }
